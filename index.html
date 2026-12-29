@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>우리 반 경제 교실</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#7EC8E3;--mint:#5CC8A0;--peach:#FFB347;--coral:#FF6B6B;--lilac:#B39DDB;--yellow:#FFE066;--bg:#F0F7FF;--card:#fff;--text:#2D3436;--muted:#A0AEC0;--border:#E2EAF4;--shadow:0 4px 16px rgba(126,200,227,.18);--radius:18px;--radius-sm:12px}
+*{box-sizing:border-box;margin:0;padding:0;font-family:"Noto Sans KR",sans-serif}
+body{background:var(--bg);min-height:100vh;color:var(--text)}
+body::before{content:"";position:fixed;top:-80px;right:-80px;width:260px;height:260px;background:radial-gradient(circle,rgba(126,200,227,.22) 0%,transparent 70%);border-radius:50%;pointer-events:none;z-index:0}
+.screen{display:none;min-height:100vh;padding:1rem;max-width:640px;margin:0 auto;position:relative;z-index:1}
+.screen.active{display:block}
+.btn{padding:9px 18px;border:2px solid var(--border);border-radius:var(--radius-sm);background:var(--card);color:var(--text);cursor:pointer;font-size:13px;font-weight:700;transition:all .18s;font-family:"Noto Sans KR",sans-serif;white-space:nowrap}
+.btn:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(0,0,0,.1)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.btn-sky{background:var(--sky);color:#fff;border-color:var(--sky)}.btn-sky:hover{background:#5BB8D4}
+.btn-mint{background:var(--mint);color:#fff;border-color:var(--mint)}.btn-mint:hover{background:#44B48A}
+.btn-coral{background:var(--coral);color:#fff;border-color:var(--coral)}.btn-coral:hover{background:#E85555}
+.btn-peach{background:var(--peach);color:#fff;border-color:var(--peach)}
+.btn-lilac{background:var(--lilac);color:#fff;border-color:var(--lilac)}
+.btn-full{width:100%}.btn-sm{padding:5px 12px;font-size:12px;border-radius:8px}.btn-xs{padding:3px 8px;font-size:11px;border-radius:6px}
+.card{background:var(--card);border:2px solid var(--border);border-radius:var(--radius);padding:1.1rem 1.2rem;margin-bottom:.9rem;box-shadow:var(--shadow)}
+.card-sky{border-color:#C5E8F5;background:linear-gradient(135deg,#F0FAFF,#E0F4FF)}
+.card-mint{border-color:#B8EDD9;background:linear-gradient(135deg,#F0FFF8,#E0FFF0)}
+.card-peach{border-color:#FFD9A0;background:linear-gradient(135deg,#FFF8F0,#FFF0E0)}
+.card-lilac{border-color:#D5C5F0;background:linear-gradient(135deg,#F8F5FF,#F0EAFF)}
+.card-yellow{border-color:#FFE8A0;background:linear-gradient(135deg,#FFFDF0,#FFF8D0)}
+input,select,textarea{padding:9px 13px;border:2px solid var(--border);border-radius:var(--radius-sm);font-size:14px;background:var(--card);color:var(--text);width:100%;transition:border .15s;font-family:"Noto Sans KR",sans-serif}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--sky)}
+.badge{display:inline-flex;align-items:center;gap:3px;padding:3px 10px;border-radius:20px;font-size:12px;font-weight:700}
+.badge-sky{background:#E0F4FF;color:#2B8CAE}.badge-mint{background:#E0FFF0;color:#1A8A60}
+.badge-peach{background:#FFF0E0;color:#B06B00}.badge-coral{background:#FFE8E8;color:#C0392B}
+.badge-lilac{background:#EDE8FF;color:#5B4AB0}.badge-yellow{background:#FFFBE0;color:#8A7200}
+.badge-gray{background:#F0F0F0;color:#666}
+.nav-bar{display:flex;gap:6px;margin-bottom:1rem;flex-wrap:wrap}
+.nav-btn{padding:7px 14px;border:2px solid var(--border);border-radius:20px;background:#fff;color:var(--muted);cursor:pointer;font-size:12px;font-weight:700;transition:all .18s;white-space:nowrap;font-family:"Noto Sans KR",sans-serif}
+.nav-btn:hover{border-color:var(--sky);color:var(--sky)}
+.nav-btn.active{background:var(--sky);color:#fff;border-color:var(--sky);box-shadow:0 3px 10px rgba(126,200,227,.4)}
+.top-bar{display:flex;align-items:center;justify-content:space-between;margin-bottom:1rem;padding-bottom:.8rem;border-bottom:2px dashed var(--border)}
+.item-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1.5px dashed var(--border)}
+.item-row:last-child{border-bottom:none}
+.modal-bg{position:fixed;inset:0;background:rgba(45,52,54,.35);display:flex;align-items:center;justify-content:center;z-index:999;padding:1rem;backdrop-filter:blur(3px)}
+.modal{background:var(--card);border-radius:22px;padding:1.6rem;width:100%;max-width:400px;box-shadow:0 8px 32px rgba(0,0,0,.15);max-height:90vh;overflow-y:auto;border:2px solid var(--border)}
+.modal-title{font-size:17px;font-weight:900;margin-bottom:1rem}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stat-card{border-radius:var(--radius);padding:1rem;text-align:center;border:2px solid transparent}
+.stat-label{font-size:11px;color:var(--muted);margin-bottom:4px;font-weight:700}
+.stat-val{font-size:22px;font-weight:900}
+.row{display:flex;align-items:center;gap:8px;margin-bottom:8px}.flex1{flex:1}
+.alert{padding:10px 14px;border-radius:var(--radius-sm);font-size:13px;margin-bottom:.8rem;border:2px solid transparent;font-weight:500}
+.alert-success{background:#E8FFF4;color:#1A7A4A;border-color:#A8E6C8}
+.alert-danger{background:#FFE8E8;color:#C0392B;border-color:#FFBBBB}
+.alert-info{background:#E8F4FF;color:#1A5FA8;border-color:#A8D4FF}
+.alert-warn{background:#FFF8E0;color:#8A6A00;border-color:#FFE088}
+#toast{display:none;position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#2D3436;color:#fff;padding:10px 22px;border-radius:24px;font-size:13px;font-weight:700;z-index:9999;box-shadow:0 4px 20px rgba(0,0,0,.22)}
+.loading{display:flex;align-items:center;justify-content:center;min-height:140px;color:var(--muted);font-size:14px;gap:8px}
+.spinner{width:20px;height:20px;border:3px solid var(--border);border-top:3px solid var(--sky);border-radius:50%;animation:spin .8s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.student-btn{padding:1rem .5rem;font-size:14px;font-weight:800;border-radius:var(--radius);width:100%;border:2px solid var(--border);background:var(--card);cursor:pointer;transition:all .18s;text-align:center;line-height:1.5;box-shadow:0 2px 8px rgba(0,0,0,.06);font-family:"Noto Sans KR",sans-serif}
+.student-btn:hover{background:var(--sky);color:#fff;border-color:var(--sky);transform:translateY(-2px)}
+.rank-row{display:flex;align-items:center;gap:10px;padding:9px 0;border-bottom:1.5px dashed var(--border)}
+.rank-row:last-child{border-bottom:none}
+.rank-num{width:28px;height:28px;border-radius:50%;background:#f0f0f0;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:900;flex-shrink:0}
+.rank-1{background:var(--yellow);color:#7A6000}.rank-2{background:#E0E0E0;color:#555}.rank-3{background:#FFD0A8;color:#8B4513}
+.log-row{display:flex;gap:10px;padding:9px 0;border-bottom:1.5px dashed var(--border);font-size:13px}
+.log-row:last-child{border-bottom:none}
+.log-dot{width:10px;height:10px;border-radius:50%;flex-shrink:0;margin-top:4px}
+.log-point{background:var(--sky)}.log-role{background:var(--mint)}.log-buy{background:var(--peach)}
+.date-divider{display:flex;align-items:center;gap:8px;margin:10px 0 6px;font-size:11px;font-weight:800;color:var(--muted)}
+.date-divider::before,.date-divider::after{content:"";flex:1;height:1.5px;background:var(--border)}
+.cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin-bottom:.8rem}
+.cal-header{font-size:11px;font-weight:800;text-align:center;color:var(--muted);padding:4px 0}
+.cal-day{aspect-ratio:1;border-radius:8px;display:flex;flex-direction:column;align-items:center;justify-content:center;cursor:pointer;border:1.5px solid transparent;font-size:12px;font-weight:700;transition:all .15s;position:relative}
+.cal-day:hover{border-color:var(--sky);background:#F0FAFF}
+.cal-day.has-orders{background:#E0F4FF;border-color:var(--sky);color:#2B8CAE}
+.cal-day.selected{background:var(--sky);color:#fff;border-color:var(--sky)}
+.cal-day.today{border-color:var(--coral);color:var(--coral)}
+.cal-day.empty{visibility:hidden}
+.cal-dot{width:5px;height:5px;background:var(--coral);border-radius:50%;position:absolute;bottom:3px}
+.check-label{display:flex;align-items:center;gap:8px;cursor:pointer;font-size:14px;font-weight:600;padding:8px;border-radius:10px;transition:background .15s}
+.check-label:hover{background:#F5F5F5}
+.check-label input[type=checkbox]{display:none}
+.check-box{width:20px;height:20px;border:2px solid var(--border);border-radius:6px;background:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center;transition:all .15s;font-size:13px}
+.check-label input:checked+.check-box{background:var(--sky);border-color:var(--sky);color:#fff}
+.pending-row{background:#FFFBE0;border:2px solid var(--yellow);border-radius:12px;padding:.7rem 1rem;margin-bottom:.5rem;display:flex;align-items:center;justify-content:space-between;gap:8px}
+.alarm-badge{background:var(--coral);color:#fff;border-radius:50%;width:18px;height:18px;font-size:10px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;margin-left:4px}
+.sec-title{font-size:14px;font-weight:900;color:var(--text);margin:.8rem 0 .5rem;display:flex;align-items:center;gap:6px}
+.week-bar-wrap{display:flex;align-items:flex-end;gap:6px;height:80px;margin-top:8px}
+.week-bar-col{flex:1;display:flex;flex-direction:column;align-items:center;gap:4px}
+.week-bar{width:100%;background:var(--sky);border-radius:6px 6px 0 0;min-height:4px;transition:height .3s}
+.week-bar-label{font-size:10px;color:var(--muted);font-weight:700}
+.week-bar-val{font-size:10px;color:var(--sky);font-weight:800}
+.week-section{margin-bottom:1rem}
+.week-title{font-size:13px;font-weight:800;color:var(--sky);background:#E0F4FF;padding:5px 12px;border-radius:20px;display:inline-block;margin-bottom:.4rem}
+.setup-wrap{max-width:500px;margin:40px auto;padding:1rem}
+.setup-card{background:var(--card);border-radius:22px;padding:2rem;box-shadow:0 8px 32px rgba(0,0,0,.08);border:2px solid var(--border)}
+.step{background:#F0FAFF;border-radius:12px;padding:.8rem 1rem;margin-bottom:.7rem;font-size:13px;color:#444;border-left:4px solid var(--sky);font-weight:500}
+@keyframes bounce{0%{transform:translateY(0)}100%{transform:translateY(-10px)}}
+</style>
+</head>
+<body>
+<div id="setup-screen" style="display:none">
+  <div class="setup-wrap">
+    <div class="setup-card">
+      <h2 style="font-size:20px;font-weight:900;margin-bottom:.4rem;color:var(--sky)">🔧 Firebase 연결 설정</h2>
+      <p style="font-size:13px;color:var(--muted);margin-bottom:1.2rem;line-height:1.6">데이터를 영구 저장하려면 Firebase(무료)를 연결해야 해요.</p>
+      <div class="step"><strong style="color:#2B8CAE">1단계:</strong> <a href="https://console.firebase.google.com" target="_blank" style="color:var(--sky)">console.firebase.google.com</a> 접속</div>
+      <div class="step"><strong style="color:#2B8CAE">2단계:</strong> 프로젝트 만들기 → Realtime Database → 테스트 모드</div>
+      <div class="step"><strong style="color:#2B8CAE">3단계:</strong> 설정 → 웹앱 추가 → firebaseConfig 복사</div>
+      <label style="font-size:13px;font-weight:700;display:block;margin-bottom:6px;margin-top:1rem">Firebase 설정값 붙여넣기</label>
+      <textarea id="config-input" style="height:140px;font-family:monospace;font-size:12px;resize:none" placeholder="const firebaseConfig = { ... };"></textarea>
+      <div id="config-err" class="alert alert-danger" style="display:none;margin-top:8px"></div>
+      <button class="btn btn-sky btn-full" style="margin-top:10px" onclick="applyConfig()">연결하기 🚀</button>
+      <div style="margin-top:10px;text-align:center"><button class="btn btn-sm" onclick="useDemoMode()">⚡ 데모로 시작</button></div>
+    </div>
+  </div>
+</div>
+
+<div id="app" style="display:none">
+
+<div id="landing" class="screen active">
+  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:88vh;gap:1.4rem">
+    <div style="font-size:60px;animation:bounce 1.5s infinite alternate;display:inline-block">🏫</div>
+    <div style="font-size:26px;font-weight:900;color:var(--sky);text-align:center;line-height:1.2">우리 반<br>경제 교실</div>
+    <div style="font-size:13px;color:var(--muted);font-weight:600">3학년 경제 보상 프로그램 ✨</div>
+    <div style="width:100%;max-width:280px;display:flex;flex-direction:column;gap:10px;margin-top:.5rem">
+      <button class="btn btn-sky" style="padding:1.1rem;font-size:15px;border-radius:var(--radius)" onclick="showStudentLogin()">👦 학생으로 입장</button>
+    </div>
+    <div id="db-status" style="font-size:11px;color:var(--muted)"></div>
+  </div>
+</div>
+
+<div id="teacher-login" class="screen">
+  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;gap:1rem">
+    <div style="font-size:40px">🔐</div>
+    <div style="font-size:20px;font-weight:900">선생님 비밀번호</div>
+    <div style="width:100%;max-width:260px">
+      <input type="password" id="pw-input" placeholder="비밀번호 입력" style="text-align:center;font-size:24px;letter-spacing:12px;margin-bottom:10px" onkeydown="if(event.key==='Enter')checkPw()">
+      <button class="btn btn-sky btn-full" onclick="checkPw()">입장 🚪</button>
+      <div id="pw-err" class="alert alert-danger" style="display:none;margin-top:8px">비밀번호가 틀렸어요 😅</div>
+    </div>
+    <button class="btn btn-sm" onclick="go(&quot;landing&quot;)" style="margin-top:6px">← 뒤로</button>
+  </div>
+</div>
+
+<div id="student-login" class="screen">
+  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;gap:1rem">
+    <div style="font-size:40px">🧒</div>
+    <div style="font-size:20px;font-weight:900">학생 입장</div>
+    <div style="width:100%;max-width:280px">
+      <label style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px">내 이름</label>
+      <input id="sl-name" list="sl-name-list" placeholder="내 이름을 써요" autocomplete="off" style="margin-bottom:10px"><datalist id="sl-name-list"></datalist>
+      <label style="font-size:12px;font-weight:700;color:var(--muted);display:block;margin-bottom:4px">비밀번호 (숫자 4자리)</label>
+      <input type="password" id="sl-pw" maxlength="4" placeholder="••••" style="text-align:center;font-size:24px;letter-spacing:12px;margin-bottom:10px" onkeydown="if(event.key==='Enter')checkStudentPw()">
+      <button class="btn btn-sky btn-full" onclick="checkStudentPw()">입장 🚀</button>
+      <div id="sl-err" class="alert alert-danger" style="display:none;margin-top:8px"></div>
+    </div>
+    <button class="btn btn-sm" onclick="go(&quot;landing&quot;)">← 뒤로</button>
+  </div>
+</div>
+
+<div id="student-pw-setup" class="screen">
+  <div style="display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:80vh;gap:1rem">
+    <div style="font-size:48px">🔑</div>
+    <div style="font-size:20px;font-weight:900;text-align:center">처음 오셨군요!<br>나만의 비밀번호를 만들어요</div>
+    <div class="card" style="width:100%;max-width:300px;text-align:center">
+      <div style="font-size:13px;color:var(--muted);margin-bottom:12px">숫자 4자리로 설정해요 🎯</div>
+      <input type="password" id="setup-pw1" maxlength="4" placeholder="새 비밀번호" style="text-align:center;font-size:24px;letter-spacing:12px;margin-bottom:8px">
+      <input type="password" id="setup-pw2" maxlength="4" placeholder="한 번 더 입력" style="text-align:center;font-size:24px;letter-spacing:12px;margin-bottom:12px">
+      <div id="setup-pw-err" class="alert alert-danger" style="display:none"></div>
+      <button class="btn btn-mint btn-full" onclick="confirmPwSetup()">비밀번호 설정 완료 ✅</button>
+    </div>
+  </div>
+</div>
+
+<div id="student-main" class="screen">
+  <div class="top-bar">
+    <div style="display:flex;align-items:center;gap:8px">
+      <span style="font-size:20px">🧒</span>
+      <div>
+        <div id="s-name" style="font-size:16px;font-weight:900;line-height:1.1"></div>
+        <span class="badge badge-sky" id="s-points-badge" style="font-size:12px"></span>
+      </div>
+    </div>
+    <button class="btn btn-sm btn-coral" onclick="go(&quot;landing&quot;)">나가기</button>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn active" onclick="sTab(this,'s-home')">🏠 홈</button>
+    <button class="nav-btn" onclick="sTab(this,'s-market')">🛒 마트</button>
+    <button class="nav-btn" onclick="sTab(this,'s-bank')">🏦 은행</button>
+    <button class="nav-btn" onclick="sTab(this,'s-weekly')">📊 주간</button>
+    <button class="nav-btn" onclick="sTab(this,'s-settings')">⚙️ 설정</button>
+  </div>
+  <div id="s-home">
+    <div class="grid2" style="margin-bottom:.8rem">
+      <div class="stat-card card-sky"><div class="stat-label">💰 보유 포인트</div><div class="stat-val" id="sh-pts" style="color:#2B8CAE"></div></div>
+      <div class="stat-card card-mint"><div class="stat-label">🏦 은행 적립금</div><div class="stat-val" id="sh-bank" style="color:#1A7A4A"></div></div>
+    </div>
+    <div class="card card-yellow" style="margin-bottom:.8rem;padding:.8rem 1rem">
+      <span style="font-size:12px;color:var(--muted);font-weight:700">나의 1인1역: </span>
+      <strong id="sh-role" style="color:#8A6A00;font-size:14px"></strong>
+    </div>
+    <div id="s-pending-section" style="display:none">
+      <div class="sec-title">⏳ 승인 대기중</div>
+      <div id="s-pending-list"></div>
+    </div>
+    <div class="sec-title">🛒 최근 구매</div>
+    <div id="s-recent-buys"></div>
+    <div class="sec-title">📋 포인트 내역</div>
+    <div class="card"><div id="s-history"></div></div>
+  </div>
+  <div id="s-market" style="display:none">
+    <div id="s-market-pending-section" style="display:none">
+      <div class="sec-title">⏳ 구매 대기중</div>
+      <div id="s-market-pending-list" style="margin-bottom:.8rem"></div>
+    </div>
+    <div class="sec-title" style="margin-top:0">🛒 상품</div>
+    <div id="s-products"></div>
+    <div style="border-top:2px dashed var(--border);margin:1rem 0"></div>
+    <div class="sec-title">🎟 쿠폰</div>
+    <div id="s-coupons"></div>
+  </div>
+  <div id="s-bank" style="display:none">
+    <div class="card card-mint">
+      <div style="font-weight:900;margin-bottom:6px;font-size:15px">🏦 내 은행 현황</div>
+      <div class="grid2" style="margin-bottom:.5rem">
+        <div><div style="font-size:11px;color:var(--muted);font-weight:700">총 적립금</div><div style="font-size:20px;font-weight:900;color:#1A7A4A" id="sb-total"></div></div>
+        <div><div style="font-size:11px;color:var(--muted);font-weight:700">예상 이자</div><div style="font-size:20px;font-weight:900;color:var(--mint)" id="sb-interest"></div></div>
+      </div>
+    </div>
+    <div style="display:flex;align-items:center;justify-content:space-between"><div class="sec-title">📦 내 적금 현황</div><button class="btn btn-sm btn-peach" onclick="showCancelNotice(true)">📢 해지 안내</button></div>
+    <div id="s-savings"></div>
+    <div class="sec-title">🏦 은행 상품 가입 신청</div>
+    <div class="card">
+      <div style="font-size:12px;color:var(--muted);margin-bottom:10px;font-weight:600">선생님 승인 후 적금이 시작돼요!</div>
+      <div id="bank-products-s"></div>
+    </div>
+    <div id="s-bank-pending-section" style="display:none">
+      <div class="sec-title">⏳ 은행 가입 대기중</div>
+      <div id="s-bank-pending-list"></div>
+    </div>
+  </div>
+  <div id="s-weekly" style="display:none">
+    <div class="card card-sky">
+      <div style="font-weight:900;margin-bottom:10px">📊 주간 포인트 현황</div>
+      <div class="week-bar-wrap" id="weekly-chart"></div>
+    </div>
+    <div id="weekly-history"></div>
+  </div>
+  <div id="s-settings" style="display:none">
+    <div class="card">
+      <div class="sec-title" style="margin-top:0">🔑 비밀번호 변경</div>
+      <input type="password" id="chpw-old" placeholder="현재 비밀번호" maxlength="4" style="margin-bottom:8px">
+      <input type="password" id="chpw-new1" placeholder="새 비밀번호 (4자리)" maxlength="4" style="margin-bottom:8px">
+      <input type="password" id="chpw-new2" placeholder="새 비밀번호 확인" maxlength="4" style="margin-bottom:12px">
+      <div id="chpw-err" class="alert alert-danger" style="display:none"></div>
+      <button class="btn btn-sky btn-full" onclick="changePassword()">비밀번호 변경 ✅</button>
+    </div>
+  </div>
+</div>
+
+<div id="teacher-main" class="screen">
+  <div class="top-bar">
+    <div style="font-size:17px;font-weight:900">👩‍🏫 선생님 화면</div>
+    <button class="btn btn-sm btn-coral" onclick="go(&quot;landing&quot;)">나가기</button>
+  </div>
+  <div class="nav-bar">
+    <button class="nav-btn active" onclick="tTab(this,'t-students')">학생 관리</button>
+    <button class="nav-btn" onclick="tTab(this,'t-points')">포인트</button>
+    <button class="nav-btn" onclick="tTab(this,'t-market')">마트</button>
+    <button class="nav-btn" onclick="tTab(this,'t-orders')">주문현황</button>
+    <button class="nav-btn" id="t-approve-btn" onclick="tTab(this,'t-approve')">승인<span id="approve-cnt" class="alarm-badge" style="display:none"></span></button>
+    <button class="nav-btn" onclick="tTab(this,'t-log')">기록</button>
+    <button class="nav-btn" onclick="tTab(this,'t-bank')">은행</button>
+  </div>
+  <div id="t-students">
+    <div class="row" style="margin-bottom:.8rem">
+      <input id="new-student" placeholder="학생 이름 추가" class="flex1" onkeydown="if(event.key==='Enter')addStudent()">
+      <button class="btn btn-mint" onclick="addStudent()">+ 추가</button>
+    </div>
+    <div id="student-list"></div>
+  </div>
+  <div id="t-points" style="display:none">
+    <div class="card">
+      <div style="font-weight:900;margin-bottom:8px">🏆 포인트 현황 (많은 순)</div>
+      <div id="points-ranking"></div>
+    </div>
+    <div class="card">
+      <div style="font-weight:900;margin-bottom:8px">💎 포인트 지급 / 차감</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;font-weight:600">학생 여러 명 동시 선택 가능 ✨</div>
+      <div id="pt-student-checks" style="margin-bottom:8px;max-height:160px;overflow-y:auto;border:2px solid var(--border);border-radius:12px;padding:.5rem"></div>
+      <div class="row">
+        <select id="pt-type" style="width:90px"><option value="add">지급 ➕</option><option value="sub">차감 ➖</option></select>
+        <input type="number" id="pt-amount" placeholder="포인트" class="flex1" min="1">
+        <input id="pt-reason" placeholder="사유" class="flex1">
+      </div>
+      <button class="btn btn-sky btn-full" onclick="givePointsDirect()">지급 / 차감 실행 🎯</button>
+    </div>
+  </div>
+  <div id="t-market" style="display:none">
+    <div class="card card-sky">
+      <div style="font-weight:900;margin-bottom:8px">📊 마트 현황</div>
+      <div class="grid2" style="margin-bottom:.5rem">
+        <div class="stat-card" style="background:rgba(255,255,255,.7);border:2px solid rgba(126,200,227,.3)"><div class="stat-label">상품 종류</div><div class="stat-val" id="mkt-product-cnt" style="color:#2B8CAE"></div></div>
+        <div class="stat-card" style="background:rgba(255,255,255,.7);border:2px solid rgba(255,179,71,.3)"><div class="stat-label">쿠폰 종류</div><div class="stat-val" id="mkt-coupon-cnt" style="color:#B06B00"></div></div>
+      </div>
+      <div style="font-size:12px;color:#2B8CAE;font-weight:700">총 주문 <span id="mkt-order-cnt"></span>건 · 총 소비 <span id="mkt-total-pts"></span>P</div>
+    </div>
+    <div class="sec-title" style="margin-top:0">🛒 상품 관리</div>
+    <div id="t-products"></div>
+    <button class="btn btn-mint btn-full" style="margin-top:6px" onclick="openItemModal(&quot;product&quot;)">+ 상품 추가</button>
+    <div style="border-top:2px dashed var(--border);margin:1rem 0"></div>
+    <div class="sec-title">🎟 쿠폰 관리</div>
+    <div id="t-coupons"></div>
+    <button class="btn btn-mint btn-full" style="margin-top:6px" onclick="openItemModal(&quot;coupon&quot;)">+ 쿠폰 추가</button>
+  </div>
+  <div id="t-orders" style="display:none">
+    <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.8rem">
+      <div style="font-weight:900;font-size:15px">🧾 마트 주문 현황</div>
+      <button class="btn btn-sm btn-coral" onclick="clearOrders()">전체 초기화</button>
+    </div>
+    <div class="card">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem">
+        <button class="btn btn-sm" onclick="calPrev()">◀</button>
+        <div style="font-weight:900;font-size:14px" id="cal-title"></div>
+        <button class="btn btn-sm" onclick="calNext()">▶</button>
+      </div>
+      <div class="cal-grid" id="cal-headers"></div>
+      <div class="cal-grid" id="cal-days"></div>
+    </div>
+    <div style="font-size:13px;font-weight:700;color:var(--sky);margin-bottom:.5rem" id="cal-selected-date"></div>
+    <div id="orders-by-date"></div>
+    <div style="border-top:2px dashed var(--border);margin:1rem 0"></div>
+    <div style="font-weight:900;font-size:14px;margin-bottom:.5rem">👤 학생별 구매 내역</div>
+    <div id="orders-by-student"></div>
+  </div>
+  <div id="t-approve" style="display:none">
+    <div class="sec-title" style="margin-top:0">🛒 마트 구매 승인 대기</div>
+    <div id="approve-market-list"></div>
+    <div style="border-top:2px dashed var(--border);margin:1rem 0"></div>
+    <div class="sec-title">🏦 은행 가입 승인 대기</div>
+    <div id="approve-bank-list"></div>
+    <div style="border-top:2px dashed var(--border);margin:1rem 0"></div>
+    <div class="sec-title">🏖️ 적금 해지 신청</div>
+    <div id="approve-cancel-list"></div>
+    <div style="border-top:2px dashed var(--border);margin:1rem 0"></div>
+    <div class="sec-title">⏰ 은행 만기 알림 <span id="mature-cnt" class="alarm-badge" style="display:none;background:var(--peach)"></span></div>
+    <div id="mature-list"></div>
+  </div>
+  <div id="t-log" style="display:none">
+    <div class="grid2" style="margin-bottom:.6rem">
+      <button class="btn btn-sky" style="border-radius:var(--radius)" onclick="openLogDetail(&quot;point&quot;)">💰 포인트<br><span style="font-size:11px;font-weight:500">이동 기록</span></button>
+      <button class="btn btn-mint" style="border-radius:var(--radius)" onclick="openLogDetail(&quot;role&quot;)">🎭 역할<br><span style="font-size:11px;font-weight:500">변경 기록</span></button>
+    </div>
+    <div class="grid2" style="margin-bottom:1rem">
+      <button class="btn btn-peach" style="border-radius:var(--radius)" onclick="openLogDetail(&quot;buy&quot;)">🛒 구매<br><span style="font-size:11px;font-weight:500">기록</span></button>
+      <button class="btn btn-lilac" style="border-radius:var(--radius)" onclick="openLogDetail(&quot;bank&quot;)">🏦 은행<br><span style="font-size:11px;font-weight:500">적금 기록</span></button>
+    </div>
+    <div id="log-detail-section" style="display:none">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.6rem">
+        <div style="font-weight:900" id="log-detail-title"></div>
+        <button class="btn btn-sm" onclick="closeLogDetail()">닫기</button>
+      </div>
+      <input id="log-search" placeholder="🔍 학생 이름 검색..." oninput="filterLog()" style="margin-bottom:.6rem">
+      <div id="log-detail-list"></div>
+    </div>
+  </div>
+  <div id="t-bank" style="display:none">
+    <div class="card card-mint">
+      <div style="font-weight:900;margin-bottom:10px">📊 이자율 설정</div>
+      <div class="row"><span class="flex1" style="font-size:13px;font-weight:600">2주 상품 이자율</span><input type="number" id="rate-2w" style="width:70px" min="0" max="100"><span style="font-size:12px;color:var(--muted)">%</span></div>
+      <div class="row" style="margin-bottom:12px"><span class="flex1" style="font-size:13px;font-weight:600">1개월 상품 이자율</span><input type="number" id="rate-1m" style="width:70px" min="0" max="100"><span style="font-size:12px;color:var(--muted)">%</span></div>
+      <button class="btn btn-mint btn-full" onclick="saveRates()">저장 💾</button>
+      <div id="rate-msg" class="alert alert-success" style="display:none;margin-top:8px">✅ 저장되었어요!</div>
+    </div>
+    <div class="card card-peach">
+      <div style="font-weight:900;margin-bottom:6px">🏖️ 방학 적금 해지</div>
+      <div style="font-size:12px;color:var(--muted);margin-bottom:8px;line-height:1.6">해지일을 정하면 학생들이 로그인할 때 안내 팝업을 봐요.<br>이자 규칙: 기간 절반 이상 유지 → 이자 절반 / 절반 미만 → 이자 없음</div>
+      <div class="row"><input type="date" id="vac-date" class="flex1"><button class="btn btn-peach" onclick="saveVacationDate()">안내 설정</button></div>
+      <div id="vac-current" style="font-size:12px;color:var(--muted);margin-bottom:8px"></div>
+      <div class="row"><button class="btn btn-sm flex1" onclick="clearVacationDate()">안내 끄기</button><button class="btn btn-coral flex1" id="terminate-all-btn" onclick="terminateAll()">전체 적금 일괄 해지</button></div>
+    </div>
+    <div class="sec-title">📦 적금별 해지</div>
+    <div id="t-savings-list" style="margin-bottom:.8rem"></div>
+    <div class="card">
+      <div style="font-weight:900;margin-bottom:8px">📋 전체 적금 현황</div>
+      <div id="t-overview"></div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- 모달들 -->
+<div id="point-modal" style="display:none" class="modal-bg"><div class="modal">
+  <div class="modal-title">💎 포인트 지급 / 차감</div>
+  <div style="font-size:13px;margin-bottom:10px;color:var(--muted)">학생: <strong id="pm-name"></strong></div>
+  <div class="row"><select id="pm-type" style="width:100px"><option value="add">지급 ➕</option><option value="sub">차감 ➖</option></select><input type="number" id="pm-amount" placeholder="포인트" class="flex1" min="1"></div>
+  <input id="pm-reason" placeholder="사유" style="margin-bottom:12px">
+  <div class="row"><button class="btn btn-sky flex1" onclick="givePoints()">확인</button><button class="btn flex1" onclick="closeModal(&quot;point-modal&quot;)">취소</button></div>
+</div></div>
+
+<div id="edit-modal" style="display:none" class="modal-bg"><div class="modal">
+  <div class="modal-title">✏️ 학생 정보 편집</div>
+  <div style="font-size:13px;margin-bottom:12px;color:var(--muted)">학생: <strong id="em-name"></strong></div>
+  <label style="font-size:12px;color:var(--muted);font-weight:700;display:block;margin-bottom:4px">1인1역</label>
+  <input id="em-role" placeholder="예: 칠판지우기" style="margin-bottom:10px">
+  <label style="font-size:12px;color:var(--muted);font-weight:700;display:block;margin-bottom:4px">메모</label>
+  <textarea id="em-memo" style="height:70px;resize:none;margin-bottom:6px" placeholder="선생님 메모"></textarea>
+  <label style="font-size:12px;color:var(--muted);font-weight:700;display:block;margin-bottom:4px">학생 비밀번호</label>
+  <input id="em-pw" readonly style="background:#f5f5f5;margin-bottom:12px;color:var(--muted)">
+  <div class="row"><button class="btn btn-sky flex1" onclick="saveEdit()">저장</button><button class="btn flex1" onclick="closeModal(&quot;edit-modal&quot;)">취소</button></div>
+</div></div>
+
+<div id="item-modal" style="display:none" class="modal-bg"><div class="modal">
+  <div class="modal-title" id="item-modal-title">상품 추가</div>
+  <input id="item-name" placeholder="이름" style="margin-bottom:8px">
+  <input type="number" id="item-price" placeholder="포인트 가격" style="margin-bottom:8px" min="1">
+  <input type="number" id="item-qty" placeholder="수량 (빈칸=무제한)" style="margin-bottom:12px" min="1">
+  <div class="row"><button class="btn btn-sky flex1" onclick="saveItem()">추가</button><button class="btn flex1" onclick="closeModal(&quot;item-modal&quot;)">취소</button></div>
+</div></div>
+
+<div id="buy-modal" style="display:none" class="modal-bg"><div class="modal">
+  <div class="modal-title">🛒 구매 신청</div>
+  <div id="buy-info" style="font-size:14px;color:var(--muted);margin-bottom:1rem;line-height:1.7"></div>
+  <div class="alert alert-warn">선생님 승인 후 구매가 완료돼요! ⏳</div>
+  <div class="row"><button class="btn btn-sky flex1" id="buy-confirm-btn" onclick="confirmBuy()">신청하기</button><button class="btn flex1" onclick="closeModal(&quot;buy-modal&quot;)">취소</button></div>
+</div></div>
+
+<div id="bank-modal" style="display:none" class="modal-bg"><div class="modal">
+  <div class="modal-title" id="bm-title">🏦 은행 적립 신청</div>
+  <div class="alert alert-info" id="bm-info" style="margin-bottom:8px"></div>
+  <div class="alert alert-warn" style="margin-bottom:10px">선생님 승인 후 적금이 시작돼요! ⏳</div>
+  <input type="number" id="bm-amount" placeholder="적립할 포인트" min="1" style="margin-bottom:8px">
+  <div id="bm-preview" style="font-size:13px;color:var(--muted);margin-bottom:12px;padding:8px 12px;background:#f8f7ff;border-radius:10px">금액을 입력하면 이자가 계산돼요</div>
+  <div class="row"><button class="btn btn-mint flex1" onclick="confirmBank()">신청하기</button><button class="btn flex1" onclick="closeModal(&quot;bank-modal&quot;)">취소</button></div>
+</div></div>
+
+<div id="confirm-modal" style="display:none" class="modal-bg"><div class="modal">
+  <div class="modal-title" id="confirm-title">확인</div>
+  <div id="confirm-msg" style="font-size:14px;color:var(--muted);margin-bottom:1rem"></div>
+  <div class="row"><button class="btn btn-coral flex1" id="confirm-ok">확인</button><button class="btn flex1" onclick="closeModal(&quot;confirm-modal&quot;)">취소</button></div>
+</div></div>
+
+<div id="cancel-notice-modal" style="display:none" class="modal-bg"><div class="modal">
+  <div class="modal-title">📢 적금 해지 안내</div>
+  <div id="cn-body"></div>
+  <button class="btn btn-full" style="margin-top:4px" onclick="closeModal('cancel-notice-modal')">알겠어요 (계속 유지할게요)</button>
+</div></div>
+
+<div id="toast"></div>
+
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+<script>
+
+var db=null, demoMode=false;
+var state={students:{},products:{},coupons:{},rates:{w2:5,m1:12},orders:[],globalLog:[],pendingBuys:[],pendingBank:[],matureAlerts:[]};
+var currentStudentKey=null, pendingBuyItemKey=null, pendingBankType=null;
+var currentItemType='product', pmStudentKey=null, emStudentKey=null;
+var calYear=new Date().getFullYear(), calMonth=new Date().getMonth(), calSelectedDate=null;
+var logType=null;
+var PW='7536';
+
+window.addEventListener('load',function(){
+  var config={
+    apiKey:"AIzaSyCVRrYhjYKcYeCRDAtghAebf6K3N3LCfI4",
+    authDomain:"economy-class-2e091.firebaseapp.com",
+    databaseURL:"https://economy-class-2e091-default-rtdb.firebaseio.com",
+    projectId:"economy-class-2e091",
+    storageBucket:"economy-class-2e091.firebasestorage.app",
+    messagingSenderId:"673560115584",
+    appId:"1:673560115584:web:fe353635bf1b48f70e6965"
+  };
+  initFirebase(config);
+});
+
+function initFirebase(config){
+  try{
+    if(!firebase.apps.length) firebase.initializeApp(config);
+    db=firebase.database();
+    db.ref('.info/connected').on('value',function(snap){
+      document.getElementById('db-status').textContent=snap.val()?'🟢 연결됨':'🔴 오프라인';
+    });
+    db.ref('state').on('value',function(snap){
+      var val=snap.val();
+      if(val){
+        state.students=val.students||{};
+        state.products=val.products||{};
+        state.coupons=val.coupons||{};
+        state.rates=val.rates||{w2:5,m1:12};
+        state.orders=val.orders||[];
+        state.globalLog=val.globalLog||[];
+        state.pendingBuys=val.pendingBuys||[];
+        state.pendingBank=val.pendingBank||[];
+        state.pendingCancel=val.pendingCancel||[];
+        state.vacationDate=val.vacationDate||'';
+        state.matureAlerts=[];
+      } else {
+        state.products=state.products||{'p1':{type:'product',name:'칭찬 스티커',price:30,qty:null}};
+        state.coupons=state.coupons||{'c1':{type:'coupon',name:'숙제 면제권',price:150,qty:2}};
+        state.rates=state.rates||{w2:5,m1:12};
+        state.orders=state.orders||[]; state.globalLog=state.globalLog||[];
+        state.pendingBuys=state.pendingBuys||[]; state.pendingBank=state.pendingBank||[]; state.pendingCancel=state.pendingCancel||[]; state.matureAlerts=[];
+      }
+      refreshCurrentScreen(); updateApproveCount();
+    });
+    document.getElementById('setup-screen').style.display='none';
+    document.getElementById('app').style.display='block';
+  }catch(e){
+    document.getElementById('setup-screen').style.display='block';
+    document.getElementById('app').style.display='none';
+    document.getElementById('config-err').textContent='연결 실패: '+e.message;
+    document.getElementById('config-err').style.display='block';
+  }
+}
+
+function applyConfig(){
+  var raw=document.getElementById('config-input').value.trim();
+  var errEl=document.getElementById('config-err'); errEl.style.display='none';
+  var apiKey=raw.match(/apiKey[^"']*["']([^"']+)/); 
+  var databaseURL=raw.match(/databaseURL[^"']*["']([^"']+)/);
+  var authDomain=raw.match(/authDomain[^"']*["']([^"']+)/);
+  var projectId=raw.match(/projectId[^"']*["']([^"']+)/);
+  var storageBucket=raw.match(/storageBucket[^"']*["']([^"']+)/);
+  var messagingSenderId=raw.match(/messagingSenderId[^"']*["']([^"']+)/);
+  var appId=raw.match(/appId[^"']*["']([^"']+)/);
+  if(!apiKey){errEl.textContent='설정값을 인식하지 못했어요.';errEl.style.display='block';return;}
+  if(!databaseURL){errEl.textContent='databaseURL이 없어요.';errEl.style.display='block';return;}
+  var config={
+    apiKey:apiKey[1], authDomain:authDomain?authDomain[1]:'',
+    databaseURL:databaseURL[1], projectId:projectId?projectId[1]:'',
+    storageBucket:storageBucket?storageBucket[1]:'',
+    messagingSenderId:messagingSenderId?messagingSenderId[1]:'',
+    appId:appId?appId[1]:''
+  };
+  localStorage.setItem('fb_config',JSON.stringify(config));
+  initFirebase(config);
+}
+
+function useDemoMode(){
+  demoMode=true;
+  state.students={'s1':{name:'김민준',points:120,history:[{type:'add',amount:120,reason:'출석',date:'4/22',week:'2024-W17'}],savings:[],role:'칠판지우기',memo:'',pw:'1111'},'s2':{name:'이서연',points:85,history:[],savings:[],role:'화분관리',memo:'',pw:'1111'}};
+  state.products={'p1':{type:'product',name:'칭찬 스티커',price:30,qty:null}};
+  state.coupons={'c1':{type:'coupon',name:'숙제 면제권',price:150,qty:2}};
+  state.orders=[]; state.globalLog=[]; state.pendingBuys=[]; state.pendingBank=[]; state.matureAlerts=[];
+  document.getElementById('setup-screen').style.display='none';
+  document.getElementById('app').style.display='block';
+  document.getElementById('db-status').textContent='⚡ 데모 모드';
+}
+
+function saveState(){if(!demoMode&&db)db.ref('state').set(state);}
+
+function refreshCurrentScreen(){
+  var a=document.querySelector('.screen.active'); if(!a)return;
+  if(a.id==='student-login')renderStudentLoginList();
+  if(a.id==='student-main')updateStudentUI();
+  if(a.id==='teacher-main')renderTeacher();
+}
+
+// ===== 날짜 유틸 =====
+function today(){var d=new Date();return (d.getMonth()+1)+'/'+d.getDate()+'/'+d.getFullYear();}
+function nowTime(){var d=new Date();return d.getHours()+':'+(d.getMinutes()<10?'0':'')+d.getMinutes();}
+function currentWeek(){var d=new Date();var onejan=new Date(d.getFullYear(),0,1);var w=Math.ceil(((d-onejan)/86400000+onejan.getDay()+1)/7);return d.getFullYear()+'-W'+w;}
+function addDays(dateStr,days){
+  try{
+    var d=new Date();
+    if(dateStr){var p=dateStr.split('/');if(p.length>=2){var yr=p[2]?parseInt(p[2]):d.getFullYear();d=new Date(yr,parseInt(p[0])-1,parseInt(p[1]));}}
+    d.setDate(d.getDate()+days);
+    return (d.getMonth()+1)+'/'+d.getDate()+'/'+d.getFullYear();
+  }catch(e){var d2=new Date();d2.setDate(d2.getDate()+days);return (d2.getMonth()+1)+'/'+d2.getDate()+'/'+d2.getFullYear();}
+}
+function parseDateMs(dateStr){
+  try{var p=dateStr.split('/');var yr=p[2]?parseInt(p[2]):new Date().getFullYear();return new Date(yr,parseInt(p[0])-1,parseInt(p[1])).setHours(0,0,0,0);}
+  catch(e){return Date.now();}
+}
+function fmtDate(dateStr){if(!dateStr)return '-';var p=dateStr.split('/');return p[0]+'/'+p[1];}
+function dateToWeek(ds){try{var p=ds.split('/');var yr=p[2]?parseInt(p[2]):new Date().getFullYear();var d=new Date(yr,parseInt(p[0])-1,parseInt(p[1]));var oj=new Date(d.getFullYear(),0,1);var w=Math.ceil(((d-oj)/86400000+oj.getDay()+1)/7);return d.getFullYear()+'-W'+w;}catch(e){return currentWeek();}}
+
+// ===== 네비 =====
+function go(id){document.querySelectorAll('.screen').forEach(function(s){s.style.display='none';s.classList.remove('active');});document.getElementById(id).style.display='block';document.getElementById(id).classList.add('active');}
+function showTeacherLogin(){go('teacher-login');document.getElementById('pw-input').value='';document.getElementById('pw-err').style.display='none';}
+var pwFailCount=0, pwLockUntil=0;
+function checkPw(){
+  var now=Date.now();
+  if(now<pwLockUntil){
+    var sec=Math.ceil((pwLockUntil-now)/1000);
+    document.getElementById('pw-err').textContent='너무 많이 틀렸어요. '+sec+'초 후 다시 시도해 주세요 \u23F3';
+    document.getElementById('pw-err').style.display='block';
+    return;
+  }
+  if(document.getElementById('pw-input').value===PW){
+    pwFailCount=0;
+    go('teacher-main');renderTeacher();
+  }else{
+    pwFailCount++;
+    document.getElementById('pw-input').value='';
+    if(pwFailCount>=5){
+      pwLockUntil=now+60000;
+      document.getElementById('pw-err').textContent='5번 틀렸어요. 1분 동안 잠깁니다 \uD83D\uDD12';
+      pwFailCount=0;
+    }else{
+      document.getElementById('pw-err').textContent='비밀번호가 틀렸어요 \uD83D\uDE05 ('+pwFailCount+'/5)';
+    }
+    document.getElementById('pw-err').style.display='block';
+    setTimeout(function(){document.getElementById('pw-err').style.display='none';},2500);
+  }
+}
+function showStudentLogin(){go('student-login');renderStudentLoginList();document.getElementById('sl-name').value='';document.getElementById('sl-pw').value='';document.getElementById('sl-err').style.display='none';}
+function renderStudentLoginList(){var dl=document.getElementById('sl-name-list');var keys=Object.keys(state.students||{});dl.innerHTML=keys.map(function(k){return '<option value="'+state.students[k].name+'">';}).join('');}
+function showLoginErr(errEl,msg){errEl.textContent=msg;errEl.style.display='block';setTimeout(function(){errEl.style.display='none';},2500);}
+function teacherLockLeft(){var u=parseInt(localStorage.getItem('t_lock')||'0')||0;return Math.max(0,u-Date.now());}
+function tryTeacherLogin(pw,errEl){
+  var left=teacherLockLeft();
+  if(left>0){showLoginErr(errEl,'너무 많이 틀렸어요. '+Math.ceil(left/1000)+'초 후에 다시 해 주세요 🔒');return;}
+  if(pw===PW){
+    localStorage.setItem('t_fail','0');
+    document.getElementById('sl-name').value='';document.getElementById('sl-pw').value='';
+    go('teacher-main');renderTeacher();return;
+  }
+  var f=(parseInt(localStorage.getItem('t_fail')||'0')||0)+1;
+  document.getElementById('sl-pw').value='';
+  if(f>=5){localStorage.setItem('t_fail','0');localStorage.setItem('t_lock',String(Date.now()+60000));showLoginErr(errEl,'5번 틀렸어요. 1분 동안 잠겨요 🔒');}
+  else{localStorage.setItem('t_fail',String(f));showLoginErr(errEl,'비밀번호가 틀렸어요 😅');}
+}
+function checkStudentPw(){
+  var name=document.getElementById('sl-name').value.trim();
+  var pw=document.getElementById('sl-pw').value;
+  var errEl=document.getElementById('sl-err');
+  if(name.toLowerCase()==='teacher'){tryTeacherLogin(pw,errEl);return;}
+  if(!name){showLoginErr(errEl,'이름을 써 주세요');return;}
+  var keys=Object.keys(state.students||{}).filter(function(k){return state.students[k].name===name;});
+  if(!keys.length){showLoginErr(errEl,'이름을 찾을 수 없어요. 다시 확인해 주세요');return;}
+  if(keys.length>1){showLoginErr(errEl,'같은 이름이 있어요. 선생님께 알려 주세요');return;}
+  var key=keys[0]; var s=state.students[key];
+  if(pw!==(s.pw||'1111')){showLoginErr(errEl,'비밀번호가 틀렸어요 😅');return;}
+  currentStudentKey=key;
+  if(!s.pw||s.pw==='1111'){go('student-pw-setup');document.getElementById('setup-pw1').value='';document.getElementById('setup-pw2').value='';}
+  else{enterStudentMain();}
+}
+function confirmPwSetup(){
+  var p1=document.getElementById('setup-pw1').value, p2=document.getElementById('setup-pw2').value;
+  var errEl=document.getElementById('setup-pw-err');
+  if(p1.length!==4||!/^\d{4}$/.test(p1)){errEl.textContent='숫자 4자리로 입력해 주세요';errEl.style.display='block';return;}
+  if(p1!==p2){errEl.textContent='비밀번호가 일치하지 않아요';errEl.style.display='block';return;}
+  state.students[currentStudentKey].pw=p1; saveState(); enterStudentMain(); toast('🔑 비밀번호가 설정되었어요!');
+}
+function enterStudentMain(){document.getElementById('s-name').textContent=state.students[currentStudentKey].name;go('student-main');sTab(document.querySelector('#student-main .nav-btn'),'s-home');updateStudentUI();showCancelNotice(false);}
+function changePassword(){
+  var s=state.students[currentStudentKey];
+  var old=document.getElementById('chpw-old').value, n1=document.getElementById('chpw-new1').value, n2=document.getElementById('chpw-new2').value;
+  var errEl=document.getElementById('chpw-err');
+  if(old!==(s.pw||'1111')){errEl.textContent='현재 비밀번호가 틀렸어요';errEl.style.display='block';return;}
+  if(n1.length!==4||!/^\d{4}$/.test(n1)){errEl.textContent='숫자 4자리로 입력해 주세요';errEl.style.display='block';return;}
+  if(n1!==n2){errEl.textContent='새 비밀번호가 일치하지 않아요';errEl.style.display='block';return;}
+  s.pw=n1; saveState(); errEl.style.display='none';
+  ['chpw-old','chpw-new1','chpw-new2'].forEach(function(id){document.getElementById(id).value='';});
+  toast('🔑 비밀번호가 변경되었어요!');
+}
+
+// ===== 학생 화면 =====
+function getStudent(){return state.students[currentStudentKey];}
+function sTab(btn,id){document.querySelectorAll('#student-main .nav-btn').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');['s-home','s-market','s-bank','s-weekly','s-settings'].forEach(function(x){document.getElementById(x).style.display='none';});document.getElementById(id).style.display='block';}
+function updateStudentUI(){
+  if(!currentStudentKey||!state.students[currentStudentKey])return;
+  var s=getStudent();
+  document.getElementById('s-name').textContent=s.name;
+  document.getElementById('s-points-badge').textContent=s.points+'P';
+  document.getElementById('sh-pts').textContent=s.points+'P';
+  document.getElementById('sh-role').textContent=s.role||'없음';
+  var bankTotal=(s.savings||[]).reduce(function(a,b){return a+b.amount;},0);
+  document.getElementById('sh-bank').textContent=bankTotal+'P';
+  var h=s.history||[];
+  document.getElementById('s-history').innerHTML=!h.length?'<div style="font-size:13px;color:var(--muted);padding:6px 0">내역이 없어요</div>':
+    h.slice().reverse().map(function(x){return '<div class="item-row"><div><div style="font-size:13px;font-weight:600">'+x.reason+'</div><div style="font-size:11px;color:var(--muted)">'+fmtDate(x.date)+'</div></div><div style="font-weight:900;font-size:14px;color:'+(x.type==='add'?'#1A7A4A':'#C0392B')+'">'+(x.type==='add'?'+':'-')+x.amount+'P</div></div>';}).join('');
+  var myOrders=(state.orders||[]).filter(function(o){return o.studentKey===currentStudentKey;}).slice(0,2);
+  document.getElementById('s-recent-buys').innerHTML=myOrders.length?myOrders.map(function(o){return '<div class="card card-peach" style="padding:.7rem 1rem;margin-bottom:.4rem"><div style="display:flex;justify-content:space-between;align-items:center"><div style="font-weight:700">'+o.itemName+'</div><span class="badge badge-coral">-'+o.price+'P</span></div><div style="font-size:11px;color:var(--muted)">'+fmtDate(o.date)+' '+( o.time||'')+'</div></div>';}).join(''):'<div style="font-size:13px;color:var(--muted);padding:6px 0">아직 구매 내역이 없어요</div>';
+  var myPending=(state.pendingBuys||[]).filter(function(p){return p.studentKey===currentStudentKey;});
+  var myBankPending=(state.pendingBank||[]).filter(function(p){return p.studentKey===currentStudentKey;});
+  var hasPending=myPending.length||myBankPending.length;
+  document.getElementById('s-pending-section').style.display=hasPending?'block':'none';
+  var phtml=myPending.map(function(p){return '<div class="pending-row"><div><div style="font-weight:700">'+p.itemName+'</div><div style="font-size:11px;color:var(--muted)">마트 구매 승인 대기</div></div><span class="badge badge-yellow">대기중</span></div>';});
+  phtml=phtml.concat(myBankPending.map(function(p){return '<div class="pending-row"><div><div style="font-weight:700">'+(p.type==='2w'?'2주':'1개월')+' 적금 '+p.amount+'P</div><div style="font-size:11px;color:var(--muted)">은행 가입 승인 대기</div></div><span class="badge badge-yellow">대기중</span></div>';}));
+  document.getElementById('s-pending-list').innerHTML=phtml.join('');
+  renderMarketStudent(); renderBankStudent(); renderWeekly();
+}
+
+function renderMarketStudent(){
+  function ri(items,cid){
+    var el=document.getElementById(cid); var keys=Object.keys(items||{});
+    el.innerHTML=!keys.length?'<div style="font-size:13px;color:var(--muted);padding:6px 0">없음</div>':
+      keys.map(function(k){var i=items[k];return '<div class="item-row"><div><div style="font-size:14px;font-weight:700">'+i.name+'</div><div style="font-size:11px;color:var(--muted)">'+(i.qty!=null?'남은 수량: '+i.qty+'개':'무제한')+'</div></div><div style="display:flex;align-items:center;gap:6px"><span class="badge badge-sky">'+i.price+'P</span><button class="btn btn-sky btn-sm" onclick="openBuy(&quot;'+k+'&quot;)">신청</button></div></div>';}).join('');
+  }
+  ri(state.products,'s-products'); ri(state.coupons,'s-coupons');
+  var myPending=(state.pendingBuys||[]).filter(function(p){return p.studentKey===currentStudentKey;});
+  document.getElementById('s-market-pending-section').style.display=myPending.length?'block':'none';
+  document.getElementById('s-market-pending-list').innerHTML=myPending.map(function(p){return '<div class="pending-row"><div style="font-weight:700">'+p.itemName+' ('+p.price+'P)</div><span class="badge badge-yellow">선생님 승인 대기중</span></div>';}).join('');
+}
+
+function openBuy(itemKey){
+  var allItems=Object.assign({},state.products,state.coupons);
+  var item=allItems[itemKey]; var s=getStudent(); pendingBuyItemKey=itemKey;
+  var el=document.getElementById('buy-info'), btn=document.getElementById('buy-confirm-btn');
+  if(s.points<item.price){el.innerHTML='<span style="color:var(--coral)">포인트가 부족해요! 😢<br>보유: '+s.points+'P / 필요: '+item.price+'P</span>';btn.disabled=true;}
+  else{el.innerHTML='"<strong>'+item.name+'</strong>"을(를)<br><strong style="color:var(--sky)">'+item.price+'P</strong>에 구매 신청할까요?';btn.disabled=false;}
+  document.getElementById('buy-modal').style.display='flex';
+}
+function confirmBuy(){
+  var allItems=Object.assign({},state.products,state.coupons);
+  var item=allItems[pendingBuyItemKey]; var s=getStudent();
+  if(!state.pendingBuys)state.pendingBuys=[];
+  state.pendingBuys.push({id:'pb'+Date.now(),studentKey:currentStudentKey,studentName:s.name,itemKey:pendingBuyItemKey,itemName:item.name,price:item.price,date:today(),time:nowTime()});
+  addLog('buy',s.name+' → "'+item.name+'" 구매 신청 ('+item.price+'P)');
+  saveState(); closeModal('buy-modal'); updateStudentUI(); updateApproveCount(); toast('🛒 구매 신청 완료! 선생님 승인을 기다려요 ⏳');
+}
+
+function renderBankStudent(){
+  var s=getStudent();
+  var savings=s.savings||[];
+  var total=savings.reduce(function(a,b){return a+b.amount;},0);
+  var interest=savings.reduce(function(a,b){var r=b.type==='2w'?(state.rates.w2||5):(state.rates.m1||12);return a+Math.round(b.amount*r/100);},0);
+  document.getElementById('sb-total').textContent=total+'P';
+  document.getElementById('sb-interest').textContent='+'+interest+'P';
+  document.getElementById('s-savings').innerHTML=!savings.length?'<div style="font-size:13px;color:var(--muted);padding:6px 0">적립 없음</div>':
+    savings.map(function(sv){var r=sv.type==='2w'?(state.rates.w2||5):(state.rates.m1||12);var int=Math.round(sv.amount*r/100);var mat=sv.matDate||addDays(sv.date,sv.type==='2w'?14:30);return '<div class="card card-mint" style="padding:.7rem 1rem;margin-bottom:.4rem"><div style="display:flex;justify-content:space-between"><span style="font-weight:700">'+(sv.type==='2w'?'2주':'1개월')+' 상품</span><span class="badge badge-mint">+'+r+'% = +'+int+'P</span></div><div style="font-size:12px;color:var(--muted)">적립금 '+sv.amount+'P · 신청일 '+fmtDate(sv.date)+' · 만기일 <strong>'+fmtDate(mat)+'</strong></div></div>';}).join('');
+  document.getElementById('bank-products-s').innerHTML='<div class="item-row"><div><div style="font-size:14px;font-weight:700">2주 상품</div><div style="font-size:11px;color:var(--muted)">이자율 '+(state.rates.w2||5)+'%</div></div><button class="btn btn-mint btn-sm" onclick="openBank(&quot;2w&quot;)">신청</button></div><div class="item-row"><div><div style="font-size:14px;font-weight:700">1개월 상품</div><div style="font-size:11px;color:var(--muted)">이자율 '+(state.rates.m1||12)+'%</div></div><button class="btn btn-mint btn-sm" onclick="openBank(&quot;1m&quot;)">신청</button></div>';
+  var myBankPending=(state.pendingBank||[]).filter(function(p){return p.studentKey===currentStudentKey;});
+  document.getElementById('s-bank-pending-section').style.display=myBankPending.length?'block':'none';
+  document.getElementById('s-bank-pending-list').innerHTML=myBankPending.map(function(p){return '<div class="pending-row"><div style="font-weight:700">'+(p.type==='2w'?'2주':'1개월')+' 적금 '+p.amount+'P</div><span class="badge badge-yellow">승인 대기</span></div>';}).join('');
+}
+
+function openBank(type){
+  pendingBankType=type; var rate=type==='2w'?(state.rates.w2||5):(state.rates.m1||12);
+  var matDate=addDays(today(),type==='2w'?14:30);
+  document.getElementById('bm-title').textContent=type==='2w'?'🏦 2주 상품 신청':'🏦 1개월 상품 신청';
+  document.getElementById('bm-info').innerHTML='이자율 <strong>'+rate+'%</strong> · 만기일 <strong>'+fmtDate(matDate)+'</strong>';
+  document.getElementById('bm-amount').value='';
+  document.getElementById('bm-preview').textContent='금액을 입력하면 이자가 계산돼요';
+  document.getElementById('bank-modal').style.display='flex';
+  document.getElementById('bm-amount').oninput=function(){
+    var amt=parseInt(this.value)||0;
+    var interest=Math.round(amt*rate/100);
+    document.getElementById('bm-preview').innerHTML=amt>0?'예상 이자: <strong style="color:var(--mint)">+'+interest+'P</strong> → 만기 시 총 <strong style="color:var(--mint)">'+(amt+interest)+'P</strong> 반환':'금액을 입력하면 이자가 계산돼요';
+  };
+}
+function confirmBank(){
+  var amt=parseInt(document.getElementById('bm-amount').value);
+  if(!amt||amt<=0){toast('금액을 입력해 주세요');return;}
+  var s=getStudent(); if(s.points<amt){toast('포인트가 부족해요!');return;}
+  if(!state.pendingBank)state.pendingBank=[];
+  var matDate=addDays(today(),pendingBankType==='2w'?14:30);
+  state.pendingBank.push({id:'bk'+Date.now(),studentKey:currentStudentKey,studentName:s.name,type:pendingBankType,amount:amt,date:today(),matDate:matDate});
+  addLog('point',s.name+' → 은행 '+(pendingBankType==='2w'?'2주':'1개월')+' 적금 '+amt+'P 신청');
+  saveState(); closeModal('bank-modal'); updateStudentUI(); updateApproveCount(); toast('🏦 은행 가입 신청! 선생님 승인을 기다려요 ⏳');
+}
+
+function renderWeekly(){
+  var s=getStudent(); var h=s.history||[];
+  var weeks={};
+  h.forEach(function(x){var w=x.week||dateToWeek(x.date);if(!weeks[w])weeks[w]={add:0,sub:0};if(x.type==='add')weeks[w].add+=x.amount;else weeks[w].sub+=x.amount;});
+  var weekKeys=Object.keys(weeks).sort().slice(-6);
+  var maxVal=Math.max(1,weekKeys.reduce(function(m,w){return Math.max(m,weeks[w].add);},0));
+  document.getElementById('weekly-chart').innerHTML=weekKeys.map(function(w){var pct=Math.round((weeks[w].add/maxVal)*100);var label='W'+(w.split('-W')[1]||'');return '<div class="week-bar-col"><div class="week-bar-val">+'+weeks[w].add+'</div><div class="week-bar" style="height:'+Math.max(4,pct*0.7)+'px"></div><div class="week-bar-label">'+label+'</div></div>';}).join('');
+  var wh=document.getElementById('weekly-history'); wh.innerHTML='';
+  weekKeys.slice().reverse().forEach(function(w){
+    var items=h.filter(function(x){return (x.week||dateToWeek(x.date))===w;});
+    if(!items.length)return;
+    var label=w.replace('-W','년 ')+'주차';
+    wh.innerHTML+='<div class="week-section"><div class="week-title">📅 '+label+'</div>'+items.slice().reverse().map(function(x){return '<div class="item-row"><div><div style="font-size:13px;font-weight:600">'+(x.reason||'-')+'</div><div style="font-size:11px;color:var(--muted)">'+fmtDate(x.date)+'</div></div><div style="font-weight:900;color:'+(x.type==='add'?'#1A7A4A':'#C0392B')+'">'+(x.type==='add'?'+':'-')+x.amount+'P</div></div>';}).join('')+'</div>';
+  });
+  if(!wh.innerHTML)wh.innerHTML='<div style="font-size:13px;color:var(--muted);padding:6px 0">기록이 없어요</div>';
+}
+
+// ===== 선생님 =====
+function renderTeacher(){renderStudentList();renderPointsTab();renderMarketTeacher();renderOrders();renderApprove();renderBankTeacher();}
+function updateApproveCount(){
+  var cnt=(state.pendingBuys||[]).length+(state.pendingBank||[]).length+(state.pendingCancel||[]).length;
+  checkMatureAlerts(); cnt+=(state.matureAlerts||[]).length;
+  var badge=document.getElementById('approve-cnt');
+  if(cnt>0){badge.textContent=cnt;badge.style.display='inline-flex';}else badge.style.display='none';
+  var mCnt=(state.matureAlerts||[]).length;
+  var mb=document.getElementById('mature-cnt');
+  if(mb){if(mCnt>0){mb.textContent=mCnt;mb.style.display='inline-flex';}else mb.style.display='none';}
+}
+
+function renderStudentList(){
+  var el=document.getElementById('student-list'); var keys=Object.keys(state.students||{});
+  el.innerHTML=!keys.length?'<div style="font-size:13px;color:var(--muted);padding:8px 0">학생이 없어요</div>':
+    keys.map(function(k){var s=state.students[k];return '<div class="card" style="margin-bottom:8px"><div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px"><div style="flex:1;min-width:0"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:2px"><span style="font-weight:900;font-size:15px">'+s.name+'</span><span class="badge badge-sky">'+s.points+'P</span>'+(s.role?'<span class="badge badge-lilac">'+s.role+'</span>':'')+'</div>'+(s.memo?'<div style="font-size:12px;color:var(--muted)">📝 '+s.memo+'</div>':'')+'<div style="font-size:11px;color:var(--muted)">비밀번호: '+(s.pw||'1111')+'</div></div><div style="display:flex;gap:4px;flex-shrink:0;flex-wrap:wrap;justify-content:flex-end"><button class="btn btn-sm btn-sky" onclick="openPointModal(&quot;'+k+'&quot;)">포인트</button><button class="btn btn-sm" onclick="openEditModal(&quot;'+k+'&quot;)">편집</button><button class="btn btn-sm btn-coral" onclick="confirmRemoveStudent(&quot;'+k+'&quot;)">삭제</button></div></div></div>';}).join('');
+}
+
+function addStudent(){
+  var n=document.getElementById('new-student').value.trim(); if(!n)return;
+  var key='s'+Date.now(); if(!state.students)state.students={};
+  state.students[key]={name:n,points:0,history:[],savings:[],role:'',memo:'',pw:'1111'};
+  document.getElementById('new-student').value='';
+  addLog('point','학생 "'+n+'" 추가'); saveState(); renderStudentList(); renderStudentLoginList(); renderPointsTab(); toast('✅ '+n+' 추가!');
+}
+function confirmRemoveStudent(key){
+  document.getElementById('confirm-title').textContent='학생 삭제';
+  document.getElementById('confirm-msg').textContent='"'+state.students[key].name+'"을(를) 삭제할까요?';
+  document.getElementById('confirm-ok').onclick=function(){delete state.students[key];saveState();renderStudentList();renderPointsTab();closeModal('confirm-modal');toast('삭제 완료');};
+  document.getElementById('confirm-modal').style.display='flex';
+}
+function openPointModal(key){pmStudentKey=key;document.getElementById('pm-name').textContent=state.students[key].name;document.getElementById('pm-amount').value='';document.getElementById('pm-reason').value='';document.getElementById('point-modal').style.display='flex';}
+function givePoints(){
+  var s=state.students[pmStudentKey]; var type=document.getElementById('pm-type').value;
+  var amt=parseInt(document.getElementById('pm-amount').value); var reason=document.getElementById('pm-reason').value||(type==='add'?'선생님 지급':'선생님 차감');
+  if(!amt||amt<=0){toast('포인트를 입력해 주세요');return;}
+  if(type==='add')s.points+=amt;else s.points=Math.max(0,s.points-amt);
+  if(!s.history)s.history=[];
+  s.history.push({type:type,amount:amt,reason:reason,date:today(),week:currentWeek()});
+  addLog('point',s.name+' → '+(type==='add'?'+':'−')+amt+'P ('+reason+')');
+  saveState();closeModal('point-modal');renderStudentList();renderPointsTab();toast(s.name+' '+amt+'P '+(type==='add'?'지급 ✅':'차감'));
+}
+function renderPointsTab(){
+  var keys=Object.keys(state.students||{});
+  var sorted=keys.slice().sort(function(a,b){return (state.students[b].points||0)-(state.students[a].points||0);});
+  document.getElementById('points-ranking').innerHTML=!sorted.length?'<div style="font-size:13px;color:var(--muted)">학생이 없어요</div>':
+    sorted.map(function(k,i){var s=state.students[k];var rc=i===0?'rank-1':i===1?'rank-2':i===2?'rank-3':'';var medal=i===0?'🥇':i===1?'🥈':i===2?'🥉':'';return '<div class="rank-row"><div class="rank-num '+rc+'">'+(medal||(i+1))+'</div><div style="flex:1;font-weight:700">'+s.name+'</div><span class="badge badge-sky">'+s.points+'P</span>'+(s.role?'<span style="font-size:11px;color:var(--muted);margin-left:4px">'+s.role+'</span>':'')+'</div>';}).join('');
+  var checks=document.getElementById('pt-student-checks');
+  checks.innerHTML=sorted.map(function(k){return '<label class="check-label"><input type="checkbox" value="'+k+'"><div class="check-box">✓</div><span>'+state.students[k].name+' ('+state.students[k].points+'P)</span></label>';}).join('');
+}
+function givePointsDirect(){
+  var checks=document.querySelectorAll('#pt-student-checks input:checked');
+  if(!checks.length){toast('학생을 선택해 주세요');return;}
+  var type=document.getElementById('pt-type').value;
+  var amt=parseInt(document.getElementById('pt-amount').value);
+  var reason=document.getElementById('pt-reason').value||(type==='add'?'선생님 지급':'선생님 차감');
+  if(!amt||amt<=0){toast('포인트를 입력해 주세요');return;}
+  checks.forEach(function(cb){
+    var s=state.students[cb.value];
+    if(type==='add')s.points+=amt;else s.points=Math.max(0,s.points-amt);
+    if(!s.history)s.history=[];
+    s.history.push({type:type,amount:amt,reason:reason,date:today(),week:currentWeek()});
+    addLog('point',s.name+' → '+(type==='add'?'+':'−')+amt+'P ('+reason+')');
+  });
+  document.getElementById('pt-amount').value=''; document.getElementById('pt-reason').value='';
+  saveState(); renderPointsTab(); renderStudentList(); toast(checks.length+'명에게 '+amt+'P '+(type==='add'?'지급 ✅':'차감'));
+}
+function openEditModal(key){
+  emStudentKey=key; var s=state.students[key];
+  document.getElementById('em-name').textContent=s.name;
+  document.getElementById('em-role').value=s.role||'';
+  document.getElementById('em-memo').value=s.memo||'';
+  document.getElementById('em-pw').value=s.pw||'1111';
+  document.getElementById('edit-modal').style.display='flex';
+}
+function saveEdit(){
+  var s=state.students[emStudentKey]; var newRole=document.getElementById('em-role').value.trim(); var newMemo=document.getElementById('em-memo').value.trim();
+  if(newRole!==s.role)addLog('role',s.name+' 역할 변경: "'+(s.role||'없음')+'" → "'+(newRole||'없음')+'"');
+  s.role=newRole; s.memo=newMemo; saveState(); closeModal('edit-modal'); renderStudentList(); renderPointsTab(); toast('✅ 저장 완료!');
+}
+
+function renderMarketTeacher(){
+  var pCnt=Object.keys(state.products||{}).length, cCnt=Object.keys(state.coupons||{}).length, orders=state.orders||[];
+  document.getElementById('mkt-product-cnt').textContent=pCnt; document.getElementById('mkt-coupon-cnt').textContent=cCnt;
+  document.getElementById('mkt-order-cnt').textContent=orders.length; document.getElementById('mkt-total-pts').textContent=orders.reduce(function(a,o){return a+o.price;},0);
+  function rl(items,cid,type){var el=document.getElementById(cid); var keys=Object.keys(items||{});
+    el.innerHTML=!keys.length?'<div style="font-size:13px;color:var(--muted);padding:6px 0">없음</div>':
+      keys.map(function(k){var i=items[k];return '<div class="item-row"><div><div style="font-size:13px;font-weight:700">'+i.name+'</div><div style="font-size:11px;color:var(--muted)">수량: '+(i.qty!=null?i.qty+'개':'무제한')+'</div></div><div style="display:flex;gap:6px;align-items:center"><span class="badge '+(type==='product'?'badge-sky':'badge-peach')+'">'+i.price+'P</span><button class="btn btn-sm btn-coral" onclick="confirmRemoveItem(&quot;'+type+'&quot;,&quot;'+k+'&quot;)">삭제</button></div></div>';}).join('');}
+  rl(state.products,'t-products','product'); rl(state.coupons,'t-coupons','coupon');
+}
+function openItemModal(type){currentItemType=type;document.getElementById('item-modal-title').textContent=type==='product'?'🛒 상품 추가':'🎟 쿠폰 추가';['item-name','item-price','item-qty'].forEach(function(id){document.getElementById(id).value='';});document.getElementById('item-modal').style.display='flex';}
+function saveItem(){
+  var name=document.getElementById('item-name').value.trim(); var price=parseInt(document.getElementById('item-price').value);
+  var qty=document.getElementById('item-qty').value?parseInt(document.getElementById('item-qty').value):null;
+  if(!name||!price){toast('이름과 가격을 입력해 주세요');return;}
+  var key=(currentItemType==='product'?'p':'c')+Date.now();
+  if(currentItemType==='product')state.products[key]={type:'product',name:name,price:price,qty:qty};else state.coupons[key]={type:'coupon',name:name,price:price,qty:qty};
+  saveState(); closeModal('item-modal'); renderMarketTeacher(); toast('✅ '+name+' 추가!');
+}
+function confirmRemoveItem(type,key){
+  var item=type==='product'?state.products[key]:state.coupons[key];
+  document.getElementById('confirm-title').textContent='삭제 확인'; document.getElementById('confirm-msg').textContent='"'+item.name+'"을(를) 삭제할까요?';
+  document.getElementById('confirm-ok').onclick=function(){if(type==='product')delete state.products[key];else delete state.coupons[key];saveState();renderMarketTeacher();closeModal('confirm-modal');toast('삭제 완료');};
+  document.getElementById('confirm-modal').style.display='flex';
+}
+
+// ===== 달력 =====
+function renderOrders(){renderCalendar();renderOrdersByStudent();}
+function renderCalendar(){
+  var headers=['일','월','화','수','목','금','토'];
+  document.getElementById('cal-headers').innerHTML=headers.map(function(h){return '<div class="cal-header">'+h+'</div>';}).join('');
+  document.getElementById('cal-title').textContent=calYear+'년 '+(calMonth+1)+'월';
+  var first=new Date(calYear,calMonth,1).getDay();
+  var days=new Date(calYear,calMonth+1,0).getDate();
+  var orders=state.orders||{};
+  var orderDates={};
+  (Array.isArray(orders)?orders:[]).forEach(function(o){if(!orderDates[o.date])orderDates[o.date]=0;orderDates[o.date]++;});
+  var todayD=new Date(); var todayStr=(todayD.getMonth()+1)+'/'+todayD.getDate()+'/'+todayD.getFullYear();
+  var html='';
+  for(var i=0;i<first;i++)html+='<div class="cal-day empty"></div>';
+  for(var d=1;d<=days;d++){
+    var dateStr=(calMonth+1)+'/'+d+'/'+calYear;
+    var hasO=orderDates[dateStr]>0;
+    var isSel=calSelectedDate===dateStr;
+    var isTod=dateStr===todayStr;
+    html+='<div class="cal-day'+(hasO?' has-orders':'')+(isSel?' selected':'')+(isTod&&!isSel?' today':'')+'" onclick="selectCalDate(&quot;'+dateStr+'&quot;)">'+d+(hasO?'<div class="cal-dot"></div>':'')+'</div>';
+  }
+  document.getElementById('cal-days').innerHTML=html;
+  if(calSelectedDate)renderOrdersByDate(calSelectedDate);
+}
+function selectCalDate(date){calSelectedDate=date;renderCalendar();renderOrdersByDate(date);}
+function renderOrdersByDate(date){
+  document.getElementById('cal-selected-date').textContent=fmtDate(date)+' 주문 내역';
+  var orders=(state.orders||[]).filter(function(o){return o.date===date;});
+  document.getElementById('orders-by-date').innerHTML=!orders.length?'<div style="font-size:13px;color:var(--muted);padding:6px 0">해당 날짜 주문 없음</div>':
+    orders.map(function(o){return '<div class="card" style="padding:.7rem 1rem;margin-bottom:.4rem"><div style="display:flex;justify-content:space-between;align-items:center"><div><div style="font-weight:700">'+o.studentName+'</div><div style="font-size:12px;color:var(--muted)">'+o.itemName+' · '+(o.time||'')+'</div></div><div style="text-align:right"><span class="badge badge-coral">-'+o.price+'P</span><div style="font-size:11px;color:var(--sky);font-weight:700;margin-top:2px">잔여 '+o.remaining+'P</div></div></div></div>';}).join('');
+}
+function renderOrdersByStudent(){
+  var keys=Object.keys(state.students||{});
+  var html=keys.map(function(k){
+    var s=state.students[k]; var myO=(state.orders||[]).filter(function(o){return o.studentKey===k;});
+    if(!myO.length)return '';
+    return '<div class="card" style="margin-bottom:8px"><div style="font-weight:900;margin-bottom:6px">'+s.name+' <span class="badge badge-sky">'+myO.length+'건</span></div>'+myO.map(function(o){return '<div class="item-row"><div style="font-size:13px">'+o.itemName+'</div><div style="display:flex;gap:6px;align-items:center"><span style="font-size:11px;color:var(--muted)">'+fmtDate(o.date)+'</span><span class="badge badge-coral">-'+o.price+'P</span></div></div>';}).join('')+'</div>';
+  }).join('');
+  document.getElementById('orders-by-student').innerHTML=html||'<div style="font-size:13px;color:var(--muted);padding:6px 0">구매 내역이 없어요</div>';
+}
+function calPrev(){calMonth--;if(calMonth<0){calMonth=11;calYear--;}renderCalendar();}
+function calNext(){calMonth++;if(calMonth>11){calMonth=0;calYear++;}renderCalendar();}
+function clearOrders(){
+  document.getElementById('confirm-title').textContent='주문 초기화'; document.getElementById('confirm-msg').textContent='주문 현황을 모두 삭제할까요?';
+  document.getElementById('confirm-ok').onclick=function(){state.orders=[];saveState();renderOrders();closeModal('confirm-modal');toast('초기화 완료');};
+  document.getElementById('confirm-modal').style.display='flex';
+}
+
+// ===== 승인 =====
+function renderApprove(){
+  renderCancelRequests();
+  var ml=document.getElementById('approve-market-list'); var pbs=state.pendingBuys||[];
+  ml.innerHTML=!pbs.length?'<div style="font-size:13px;color:var(--muted)">대기 없음</div>':
+    pbs.map(function(p){return '<div class="pending-row"><div><div style="font-weight:700">'+p.studentName+' → '+p.itemName+'</div><div style="font-size:11px;color:var(--muted)">'+p.price+'P · '+fmtDate(p.date)+' '+(p.time||'')+'</div></div><div style="display:flex;gap:4px"><button class="btn btn-sm btn-mint" onclick="approveMarket(&quot;'+p.id+'&quot;,true)">승인</button><button class="btn btn-sm btn-coral" onclick="approveMarket(&quot;'+p.id+'&quot;,false)">거절</button></div></div>';}).join('');
+  var bl=document.getElementById('approve-bank-list'); var pbb=state.pendingBank||[];
+  bl.innerHTML=!pbb.length?'<div style="font-size:13px;color:var(--muted)">대기 없음</div>':
+    pbb.map(function(p){return '<div class="pending-row"><div><div style="font-weight:700">'+p.studentName+' → '+(p.type==='2w'?'2주':'1개월')+' 적금 '+p.amount+'P</div><div style="font-size:11px;color:var(--muted)">신청일: '+fmtDate(p.date)+' · 만기예정: '+fmtDate(p.matDate||addDays(p.date,p.type==='2w'?14:30))+'</div></div><div style="display:flex;gap:4px"><button class="btn btn-sm btn-mint" onclick="approveBank(&quot;'+p.id+'&quot;,true)">승인</button><button class="btn btn-sm btn-coral" onclick="approveBank(&quot;'+p.id+'&quot;,false)">거절</button></div></div>';}).join('');
+  checkMatureAlerts();
+  var mat=state.matureAlerts||[];
+  document.getElementById('mature-list').innerHTML=!mat.length?'<div style="font-size:13px;color:var(--muted)">만기 건 없음</div>':
+    mat.map(function(m){var dl=typeof m.daysLeft==='number'?m.daysLeft:0;var dLabel=dl<=0?'<span style="color:var(--coral);font-weight:700">오늘 만기!</span>':dl===1?'<span style="color:var(--coral);font-weight:700">내일 만기!</span>':'<span style="color:var(--peach);font-weight:700">'+dl+'일 후 만기</span>';return '<div class="pending-row" style="border-color:var(--peach);background:#FFF8F0;flex-direction:column;align-items:stretch;gap:8px"><div style="display:flex;justify-content:space-between;align-items:flex-start"><div><div style="font-weight:700">'+m.studentName+' — '+(m.type==='2w'?'2주':'1개월')+' 적금</div><div style="font-size:12px;color:var(--muted)">신청일: '+fmtDate(m.startDate||m.date)+' · 만기일: <strong>'+fmtDate(m.matDate||'-')+'</strong></div><div style="font-size:12px;color:var(--muted)">원금 '+m.amount+'P + 이자 '+m.interest+'P = <strong>'+(m.amount+m.interest)+'P</strong></div></div><div>'+dLabel+'</div></div><div style="display:flex;gap:4px"><button class="btn btn-sm btn-peach flex1" onclick="approveMature(&quot;'+m.id+'&quot;,true)">💰 만기 지급</button><button class="btn btn-sm btn-coral" onclick="approveMature(&quot;'+m.id+'&quot;,false)">취소</button></div></div>';}).join('');
+  updateApproveCount();
+}
+
+function checkMatureAlerts(){
+  state.matureAlerts=[];
+  var todayMs=new Date().setHours(0,0,0,0);
+  Object.keys(state.students||{}).forEach(function(k){
+    var s=state.students[k];
+    (s.savings||[]).forEach(function(sv,i){
+      var days=sv.type==='2w'?14:30;
+      var startDate=sv.date||today();
+      var matDateStr=sv.matDate||addDays(startDate,days);
+      var matMs=parseDateMs(matDateStr);
+      var daysLeft=Math.ceil((matMs-todayMs)/(1000*60*60*24));
+      if(daysLeft<=2){
+        var rate=sv.type==='2w'?(state.rates.w2||5):(state.rates.m1||12);
+        var interest=Math.round(sv.amount*rate/100);
+        var id='mat_'+k+'_'+i+'_'+(sv.date||'');
+        state.matureAlerts.push({id:id,studentKey:k,studentName:s.name,svIdx:i,type:sv.type,amount:sv.amount,interest:interest,startDate:startDate,matDate:matDateStr,daysLeft:daysLeft,rate:rate});
+      }
+    });
+  });
+}
+
+function approveMarket(id,approved){
+  var idx=(state.pendingBuys||[]).findIndex(function(p){return p.id===id;});
+  if(idx===-1)return;
+  var p=state.pendingBuys[idx]; var s=state.students[p.studentKey];
+  if(approved&&s){
+    var allItems=Object.assign({},state.products,state.coupons);
+    var item=allItems[p.itemKey];
+    if(s.points<p.price){toast(s.name+' 포인트 부족으로 승인 불가');return;}
+    s.points-=p.price;
+    if(!s.history)s.history=[];
+    s.history.push({type:'sub',amount:p.price,reason:p.itemName+' 구매',date:today(),week:currentWeek()});
+    if(!state.orders)state.orders=[];
+    state.orders.unshift({studentKey:p.studentKey,studentName:p.studentName,itemName:p.itemName,price:p.price,remaining:s.points,date:today(),time:nowTime()});
+    if(item&&item.qty!=null){item.qty--;if(item.qty<=0){if(state.products[p.itemKey])delete state.products[p.itemKey];else delete state.coupons[p.itemKey];}}
+    addLog('buy',p.studentName+' → "'+p.itemName+'" 구매 승인 '+p.price+'P 차감');
+    toast('✅ '+p.studentName+' 구매 승인!');
+  }else{toast('❌ 구매 거절');}
+  state.pendingBuys.splice(idx,1);
+  saveState(); renderApprove(); renderMarketTeacher();
+}
+
+function approveBank(id,approved){
+  var idx=(state.pendingBank||[]).findIndex(function(p){return p.id===id;});
+  if(idx===-1)return;
+  var p=state.pendingBank[idx]; var s=state.students[p.studentKey];
+  if(approved&&s){
+    if(s.points<p.amount){toast(s.name+' 포인트 부족으로 승인 불가');return;}
+    s.points-=p.amount;
+    if(!s.savings)s.savings=[];
+    var matDate=p.matDate||addDays(today(),p.type==='2w'?14:30);
+    s.savings.push({type:p.type,amount:p.amount,date:today(),matDate:matDate});
+    if(!s.history)s.history=[];
+    s.history.push({type:'sub',amount:p.amount,reason:(p.type==='2w'?'2주':'1개월')+' 은행 적립',date:today(),week:currentWeek()});
+    addLog('point',p.studentName+' → 은행 '+(p.type==='2w'?'2주':'1개월')+' 적금 '+p.amount+'P 시작');
+    toast('✅ '+p.studentName+' 은행 가입 승인!');
+  }else{toast('❌ 은행 가입 거절');}
+  state.pendingBank.splice(idx,1);
+  saveState(); renderApprove();
+}
+
+function approveMature(id,approved){
+  var idx=(state.matureAlerts||[]).findIndex(function(m){return m.id===id;});
+  if(idx===-1)return;
+  var m=state.matureAlerts[idx]; var s=state.students[m.studentKey];
+  if(approved&&s){
+    s.points+=m.amount+m.interest;
+    if(!s.history)s.history=[];
+    s.history.push({type:'add',amount:m.amount+m.interest,reason:(m.type==='2w'?'2주':'1개월')+' 만기 지급 (이자 '+m.interest+'P)',date:today(),week:currentWeek()});
+    s.savings=(s.savings||[]).filter(function(sv,i){return i!==m.svIdx;});
+    addLog('point',m.studentName+' → 적금 만기 '+(m.amount+m.interest)+'P 지급 (이자 '+m.interest+'P)');
+    toast('💰 '+m.studentName+' 만기 지급 완료!');
+  }else{toast('취소됨');}
+  state.matureAlerts.splice(idx,1);
+  saveState(); renderApprove(); renderStudentList();
+}
+
+// ===== 기록 =====
+function addLog(type,msg){
+  if(!state.globalLog)state.globalLog=[];
+  state.globalLog.unshift({type:type,msg:msg,date:today(),time:nowTime(),week:currentWeek()});
+  if(state.globalLog.length>300)state.globalLog=state.globalLog.slice(0,300);
+}
+
+function closeLogDetail(){document.getElementById('log-detail-section').style.display='none';logType=null;}
+
+function openLogDetail(type){
+  logType=type;
+  var titles={point:'💰 포인트 이동 기록',role:'🎭 역할 변경 기록',buy:'🛒 구매 기록',bank:'🏦 은행 적금 기록'};
+  document.getElementById('log-detail-section').style.display='block';
+  document.getElementById('log-detail-title').textContent=titles[type]||'기록';
+  document.getElementById('log-search').value='';
+  renderLogList('');
+}
+
+function filterLog(){
+  var q=(document.getElementById('log-search').value||'').trim();
+  renderLogList(q);
+}
+
+function renderLogList(q){
+  var el=document.getElementById('log-detail-list');
+  // 은행 기록: savings에서 직접
+  if(logType==='bank'){
+    var rows=[];
+    Object.keys(state.students||{}).forEach(function(k){
+      var s=state.students[k];
+      (s.savings||[]).forEach(function(sv){
+        var days=sv.type==='2w'?14:30;
+        var startDate=sv.date||today();
+        var matDate=sv.matDate||addDays(startDate,days);
+        var rate=sv.type==='2w'?(state.rates.w2||5):(state.rates.m1||12);
+        var interest=Math.round((sv.amount||0)*rate/100);
+        rows.push({studentName:s.name,product:sv.type==='2w'?'2주':'1개월',amount:sv.amount||0,interest:interest,total:(sv.amount||0)+interest,startDate:startDate,matDate:matDate,status:'적립중'});
+      });
+    });
+    if(q)rows=rows.filter(function(r){return r.studentName.includes(q);});
+    var termLogs=(state.globalLog||[]).filter(function(l){return l.type==='bank'&&typeof l.msg==='string'&&(!q||l.msg.includes(q));});
+    if(!rows.length&&!termLogs.length){el.innerHTML='<div style="font-size:13px;color:var(--muted)">기록이 없어요</div>';return;}
+    var termHtml=termLogs.length?'<div class="date-divider">해지 기록</div>'+termLogs.map(function(l){return '<div class="log-row"><div class="log-dot" style="background:var(--lilac)"></div><div><div style="color:var(--text)">'+l.msg+'</div><div style="font-size:11px;color:var(--muted)">'+fmtDate(l.date)+' '+(l.time||'')+'</div></div></div>';}).join(''):'';
+    el.innerHTML=rows.map(function(b){
+      var statusBadge=b.status==='만기지급'?'<span class="badge badge-mint">✅ 만기지급</span>':'<span class="badge" style="background:#E0FFF0;color:#1A7A4A;font-weight:700">💰 적립중</span>';
+      return '<div class="card" style="margin-bottom:8px;padding:.8rem 1rem"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:6px"><strong style="font-size:14px">'+b.studentName+'</strong><span class="badge badge-lilac">'+b.product+' 상품</span>'+statusBadge+'</div><div style="font-size:13px;color:var(--text);margin-bottom:4px">💰 원금 <strong>'+b.amount+'P</strong> · 예상이자 <strong style="color:var(--mint)">+'+b.interest+'P</strong> · 만기수령 <strong style="color:var(--mint)">'+b.total+'P</strong></div><div style="font-size:12px;color:var(--muted)">📅 신청일: <strong>'+fmtDate(b.startDate)+'</strong> → 만기일: <strong style="color:var(--coral)">'+fmtDate(b.matDate)+'</strong></div></div>';
+    }).join('')+termHtml;
+    return;
+  }
+  // 포인트/역할/구매
+  var logs=(state.globalLog||[]).filter(function(l){return l.type===logType;});
+  if(q)logs=logs.filter(function(l){return (typeof l.msg==='string'?l.msg:'').includes(q);});
+  if(!logs.length){el.innerHTML='<div style="font-size:13px;color:var(--muted)">기록이 없어요</div>';return;}
+  var byDate={};
+  logs.forEach(function(l){var d=l.date||'-';if(!byDate[d])byDate[d]=[];byDate[d].push(l);});
+  var dotColor={point:'var(--sky)',role:'var(--mint)',buy:'var(--peach)'};
+  el.innerHTML=Object.keys(byDate).sort().reverse().map(function(d){
+    return '<div class="date-divider">'+fmtDate(d)+'</div>'+byDate[d].map(function(l){
+      return '<div class="log-row"><div class="log-dot" style="background:'+(dotColor[logType]||'var(--sky)')+'"></div><div><div style="color:var(--text)">'+(typeof l.msg==='string'?l.msg:'-')+'</div><div style="font-size:11px;color:var(--muted)">'+(l.time||'')+'</div></div></div>';
+    }).join('');
+  }).join('');
+}
+
+// ===== 은행 =====
+function renderBankTeacher(){
+  renderSavingsAdmin();
+  document.getElementById('rate-2w').value=state.rates.w2||5;
+  document.getElementById('rate-1m').value=state.rates.m1||12;
+  var ov=document.getElementById('t-overview'); var keys=Object.keys(state.students||{});
+  ov.innerHTML=!keys.length?'<div style="font-size:13px;color:var(--muted)">학생이 없어요</div>':
+    keys.map(function(k){var s=state.students[k];var bank=(s.savings||[]).reduce(function(a,b){return a+b.amount;},0);return '<div class="item-row"><div style="font-weight:700">'+s.name+'</div><div style="font-size:12px;color:var(--muted)">'+s.points+'P 보유 / 적금 '+bank+'P</div></div>';}).join('');
+}
+function saveRates(){
+  state.rates.w2=parseInt(document.getElementById('rate-2w').value)||5;
+  state.rates.m1=parseInt(document.getElementById('rate-1m').value)||12;
+  saveState(); var msg=document.getElementById('rate-msg'); msg.style.display='block'; setTimeout(function(){msg.style.display='none';},2500);
+}
+
+function tTab(btn,id){
+  document.querySelectorAll('#teacher-main .nav-btn').forEach(function(b){b.classList.remove('active');});btn.classList.add('active');
+  ['t-students','t-points','t-market','t-orders','t-approve','t-log','t-bank'].forEach(function(x){document.getElementById(x).style.display='none';});
+  document.getElementById(id).style.display='block';
+  if(id==='t-points')renderPointsTab();
+  if(id==='t-market')renderMarketTeacher();
+  if(id==='t-orders')renderOrders();
+  if(id==='t-approve')renderApprove();
+  if(id==='t-bank')renderBankTeacher();
+}
+
+// ===== 적금 해지 =====
+function startOfToday(){return new Date().setHours(0,0,0,0);}
+function prodName(t){return t==='2w'?'2주':'1개월';}
+function calcEarly(sv,atMs){
+  var days=sv.type==='2w'?14:30;
+  var amount=sv.amount||0;
+  var startDate=sv.date||today();
+  var matDate=sv.matDate||addDays(startDate,days);
+  var startMs=parseDateMs(startDate), matMs=parseDateMs(matDate);
+  var rate=sv.type==='2w'?(state.rates.w2||5):(state.rates.m1||12);
+  var fullInt=Math.round(amount*rate/100);
+  var span=matMs-startMs, elapsed=Math.max(0,atMs-startMs);
+  var pct=span>0?Math.min(100,Math.round(elapsed/span*100)):100;
+  var interest=0, rule='none';
+  if(atMs>=matMs){interest=fullInt;rule='full';}
+  else if(span>0&&elapsed*2>=span){interest=Math.round(amount*rate/200);rule='half';}
+  return {amount:amount,interest:interest,total:amount+interest,pct:pct,rule:rule,fullInt:fullInt,startDate:startDate,matDate:matDate,rate:rate};
+}
+function ruleLabel(rule){return rule==='full'?'만기 도달 · 이자 전액':rule==='half'?'절반 이상 유지 · 이자 절반':'절반 미만 · 이자 없음';}
+function ruleBadge(rule){var cls=rule==='full'?'badge-mint':rule==='half'?'badge-peach':'badge-coral';return '<span class="badge '+cls+'">'+ruleLabel(rule)+'</span>';}
+function findSavingIdx(s,p){
+  if(!s)return -1;
+  var list=s.savings||[];
+  for(var i=0;i<list.length;i++){
+    if(list[i].type===p.type&&list[i].amount===p.amount&&list[i].date===p.date)return i;
+  }
+  return -1;
+}
+function doTerminate(k,idx){
+  var s=state.students[k]; if(!s)return null;
+  var sv=(s.savings||[])[idx]; if(!sv)return null;
+  var c=calcEarly(sv,startOfToday());
+  s.points+=c.total;
+  if(!s.history)s.history=[];
+  s.history.push({type:'add',amount:c.total,reason:prodName(sv.type)+' 적금 해지 (이자 '+c.interest+'P)',date:today(),week:currentWeek()});
+  state.pendingCancel=(state.pendingCancel||[]).filter(function(p){return !(p.studentKey===k&&p.type===sv.type&&p.amount===sv.amount&&p.date===sv.date);});
+  addLog('bank',s.name+' → '+prodName(sv.type)+' 적금 해지 · 원금 '+c.amount+'P + 이자 '+c.interest+'P = '+c.total+'P ('+ruleLabel(c.rule)+', 신청 '+fmtDate(c.startDate)+' → 만기 '+fmtDate(c.matDate)+')');
+  s.savings.splice(idx,1);
+  return c;
+}
+function renderSavingsAdmin(){
+  var vd=document.getElementById('vac-current');
+  if(vd)vd.innerHTML=state.vacationDate?('현재 학생들에게 안내 중인 해지일: <strong>'+fmtDate(state.vacationDate)+'</strong>'):'아직 설정한 해지일이 없어요';
+  var el=document.getElementById('t-savings-list'); if(!el)return;
+  var nowMs=startOfToday(); var html='', cnt=0;
+  Object.keys(state.students||{}).forEach(function(k){
+    var s=state.students[k];
+    (s.savings||[]).forEach(function(sv,i){
+      cnt++;
+      var c=calcEarly(sv,nowMs);
+      html+='<div class="card" style="margin-bottom:8px;padding:.8rem 1rem">'+
+        '<div style="display:flex;align-items:center;justify-content:space-between;gap:6px;flex-wrap:wrap;margin-bottom:4px"><div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap"><strong>'+s.name+'</strong><span class="badge badge-lilac">'+prodName(sv.type)+'</span></div>'+
+        '<button class="btn btn-sm btn-coral" onclick="terminateOne(&quot;'+k+'&quot;,'+i+')">해지</button></div>'+
+        '<div style="font-size:12px;color:var(--muted)">원금 '+c.amount+'P · '+fmtDate(c.startDate)+' → '+fmtDate(c.matDate)+' (유지 '+c.pct+'%)</div>'+
+        '<div style="margin-top:4px">'+ruleBadge(c.rule)+' <span style="font-size:13px;font-weight:700">오늘 해지 시 '+c.total+'P <span style="color:var(--mint)">(이자 +'+c.interest+'P)</span></span></div></div>';
+    });
+  });
+  el.innerHTML=html||'<div style="font-size:13px;color:var(--muted)">적립 중인 적금이 없어요</div>';
+  var btn=document.getElementById('terminate-all-btn'); if(btn)btn.disabled=!cnt;
+}
+function terminateOne(k,i){
+  var s=state.students[k]; var sv=s&&(s.savings||[])[i]; if(!sv)return;
+  var c=calcEarly(sv,startOfToday());
+  document.getElementById('confirm-title').textContent='적금 해지';
+  document.getElementById('confirm-msg').innerHTML='<strong>'+s.name+'</strong> '+prodName(sv.type)+' 적금을 지금 해지할까요?<br>원금 '+c.amount+'P + 이자 '+c.interest+'P = <strong>'+c.total+'P</strong><br><span style="font-size:12px">('+ruleLabel(c.rule)+', 유지 '+c.pct+'%)</span>';
+  document.getElementById('confirm-ok').onclick=function(){doTerminate(k,i);saveState();closeModal('confirm-modal');renderTeacher();toast('✅ '+s.name+' 적금 해지 완료');};
+  document.getElementById('confirm-modal').style.display='flex';
+}
+function terminateAll(){
+  var nowMs=startOfToday(); var n=0,tp=0,ti=0,cnt={full:0,half:0,none:0};
+  Object.keys(state.students||{}).forEach(function(k){(state.students[k].savings||[]).forEach(function(sv){var c=calcEarly(sv,nowMs);n++;tp+=c.amount;ti+=c.interest;cnt[c.rule]++;});});
+  if(!n){toast('해지할 적금이 없어요');return;}
+  document.getElementById('confirm-title').textContent='전체 적금 해지';
+  document.getElementById('confirm-msg').innerHTML='적금 <strong>'+n+'건</strong>을 모두 해지할까요?<br>원금 합계 '+tp+'P · 이자 합계 <strong>'+ti+'P</strong><br><span style="font-size:12px">이자 전액 '+cnt.full+'건 · 이자 절반 '+cnt.half+'건 · 이자 없음 '+cnt.none+'건</span>';
+  document.getElementById('confirm-ok').onclick=function(){
+    Object.keys(state.students||{}).forEach(function(k){
+      var list=state.students[k].savings||[];
+      for(var i=list.length-1;i>=0;i--)doTerminate(k,i);
+    });
+    state.pendingCancel=[];
+    saveState();closeModal('confirm-modal');renderTeacher();toast('✅ 적금 '+n+'건 해지 완료');
+  };
+  document.getElementById('confirm-modal').style.display='flex';
+}
+function saveVacationDate(){
+  var v=document.getElementById('vac-date').value;
+  if(!v){toast('날짜를 선택해 주세요');return;}
+  var p=v.split('-');
+  state.vacationDate=parseInt(p[1])+'/'+parseInt(p[2])+'/'+p[0];
+  saveState();renderSavingsAdmin();toast('📅 학생들에게 해지일이 안내돼요');
+}
+function clearVacationDate(){state.vacationDate='';saveState();renderSavingsAdmin();toast('해지일 안내를 껐어요');}
+function renderCancelRequests(){
+  var el=document.getElementById('approve-cancel-list'); if(!el)return;
+  var list=state.pendingCancel||[];
+  el.innerHTML=!list.length?'<div style="font-size:13px;color:var(--muted)">대기 없음</div>':list.map(function(p){
+    var s=state.students[p.studentKey]; var idx=findSavingIdx(s,p);
+    if(idx<0)return '<div class="pending-row"><div style="font-size:13px">'+p.studentName+' — 이미 처리된 적금이에요</div><button class="btn btn-sm" onclick="approveCancel(&quot;'+p.id+'&quot;,false)">지우기</button></div>';
+    var c=calcEarly(s.savings[idx],startOfToday());
+    return '<div class="pending-row" style="flex-direction:column;align-items:stretch;gap:6px"><div><div style="font-weight:700">'+p.studentName+' → '+prodName(p.type)+' 적금 해지 신청</div><div style="font-size:12px;color:var(--muted)">원금 '+c.amount+'P · 유지 '+c.pct+'% · '+ruleLabel(c.rule)+'</div><div style="font-size:12px;color:var(--muted)">지급액 <strong>'+c.total+'P</strong> (이자 '+c.interest+'P)</div></div><div style="display:flex;gap:4px"><button class="btn btn-sm btn-mint flex1" onclick="approveCancel(&quot;'+p.id+'&quot;,true)">해지 승인</button><button class="btn btn-sm btn-coral" onclick="approveCancel(&quot;'+p.id+'&quot;,false)">거절</button></div></div>';
+  }).join('');
+}
+function approveCancel(id,ok){
+  var p=(state.pendingCancel||[]).filter(function(x){return x.id===id;})[0]; if(!p)return;
+  var s=state.students[p.studentKey];
+  if(ok&&s){
+    var si=findSavingIdx(s,p);
+    if(si>=0){doTerminate(p.studentKey,si);toast('✅ '+p.studentName+' 적금 해지 완료');}
+  }else{toast('해지 신청을 거절했어요');}
+  state.pendingCancel=(state.pendingCancel||[]).filter(function(x){return x.id!==id;});
+  saveState();renderApprove();renderStudentList();
+}
+// ----- 학생: 해지 안내 팝업 -----
+function showCancelNotice(force){
+  var s=getStudent(); if(!s)return;
+  var savings=s.savings||[];
+  if(!savings.length){if(force)toast('적립 중인 적금이 없어요');return;}
+  var t=startOfToday();
+  var vdMs=(state.vacationDate&&parseDateMs(state.vacationDate)>=t)?parseDateMs(state.vacationDate):0;
+  var atMs=vdMs||t;
+  var h='';
+  if(vdMs)h+='<div class="alert alert-warn">📅 선생님이 <strong>'+fmtDate(state.vacationDate)+'</strong>에 적금을 해지해 줄 예정이에요!<br>그날 기준으로 받을 금액을 알려줄게요.</div>';
+  else h+='<div class="alert alert-info">내 적금을 중간에 해지하면 얼마를 받는지 알려줄게요.</div>';
+  h+='<div style="font-size:12px;background:#F8F7FF;border-radius:10px;padding:8px 12px;margin-bottom:10px;line-height:1.7">📌 <strong>이자 규칙</strong><br>• 만기까지 유지하면 이자 전부<br>• 기간의 절반 이상 유지하면 이자 절반<br>• 절반이 안 되면 이자 없이 원금만</div>';
+  var pend=state.pendingCancel||[];
+  savings.forEach(function(sv,i){
+    var c=calcEarly(sv,atMs); var cNow=calcEarly(sv,t);
+    var waiting=pend.some(function(p){return p.studentKey===currentStudentKey&&p.type===sv.type&&p.amount===sv.amount&&p.date===sv.date;});
+    h+='<div class="card card-mint" style="padding:.8rem 1rem;margin-bottom:8px">'+
+      '<div style="display:flex;justify-content:space-between;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:4px"><strong>'+prodName(sv.type)+' 적금 '+c.amount+'P</strong>'+ruleBadge(c.rule)+'</div>'+
+      '<div style="font-size:12px;color:var(--muted)">신청일 '+fmtDate(c.startDate)+' → 만기일 <strong>'+fmtDate(c.matDate)+'</strong></div>'+
+      '<div style="font-size:13px;margin:6px 0">'+(vdMs?fmtDate(state.vacationDate)+'에 해지하면':'지금 해지하면')+' <strong style="color:#1A7A4A">'+c.total+'P</strong> <span style="font-size:12px;color:var(--muted)">(원금 '+c.amount+'P + 이자 '+c.interest+'P)</span></div>'+
+      (vdMs?'<div style="font-size:12px;color:var(--muted);margin-bottom:6px">오늘 바로 해지하면 '+cNow.total+'P (이자 '+cNow.interest+'P)</div>':'')+
+      (waiting?'<span class="badge badge-yellow">⏳ 해지 신청 대기중</span>':'<button class="btn btn-sm btn-coral btn-full" onclick="requestCancel('+i+')">'+(vdMs?'오늘 해지 신청할래요':'해지 신청할래요')+'</button>')+'</div>';
+  });
+  document.getElementById('cn-body').innerHTML=h;
+  document.getElementById('cancel-notice-modal').style.display='flex';
+}
+function requestCancel(i){
+  var s=getStudent(); var sv=(s.savings||[])[i]; if(!sv)return;
+  if(!state.pendingCancel)state.pendingCancel=[];
+  state.pendingCancel.push({id:'pc'+Date.now(),studentKey:currentStudentKey,studentName:s.name,type:sv.type,amount:sv.amount,date:sv.date});
+  saveState();showCancelNotice(true);updateApproveCount();toast('📨 선생님께 해지 신청을 보냈어요');
+}
+
+// ===== 유틸 =====
+function closeModal(id){document.getElementById(id).style.display='none';}
+function toast(msg){var t=document.getElementById('toast');t.textContent=msg;t.style.display='block';clearTimeout(t._timer);t._timer=setTimeout(function(){t.style.display='none';},2400);}
+
+</script>
+</body>
+</html>
